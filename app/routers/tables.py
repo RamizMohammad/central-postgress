@@ -573,3 +573,81 @@ async def drop_constraint(db: str, schema: str, table: str, name: str, cascade: 
     async with pool.acquire() as conn:
         await conn.execute(sql)
     return {"sql": sql}
+
+
+@router.get("/relationships")
+async def relationships(db: str, schema: str = "public", views: bool = False):
+    """Tables of one schema with their columns and every foreign key that touches
+    them (including keys to or from other schemas), for the relationship diagram."""
+    kinds = ["r", "p", "f"] + (["v", "m"] if views else [])
+    pool = await pools.get(db)
+    async with pool.acquire() as conn:
+        rels = await conn.fetch(
+            """
+            SELECT c.oid, c.relname AS name, c.relkind::text AS kind,
+                   GREATEST(c.reltuples, 0)::bigint AS row_estimate,
+                   obj_description(c.oid, 'pg_class') AS comment
+            FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+            WHERE n.nspname = $1 AND c.relkind::text = ANY($2::text[]) AND NOT c.relispartition
+            ORDER BY c.relname
+            """,
+            schema, kinds,
+        )
+        fks = await conn.fetch(
+            """
+            SELECT con.conname AS name,
+                   sn.nspname AS from_schema, sc.relname AS from_table,
+                   tn.nspname AS to_schema, tc.relname AS to_table,
+                   ARRAY(SELECT a.attname FROM unnest(con.conkey) WITH ORDINALITY k(n, o)
+                         JOIN pg_attribute a ON a.attrelid = con.conrelid AND a.attnum = k.n ORDER BY k.o) AS from_columns,
+                   ARRAY(SELECT a.attname FROM unnest(con.confkey) WITH ORDINALITY k(n, o)
+                         JOIN pg_attribute a ON a.attrelid = con.confrelid AND a.attnum = k.n ORDER BY k.o) AS to_columns,
+                   con.confdeltype::text AS on_delete, con.confupdtype::text AS on_update
+            FROM pg_constraint con
+            JOIN pg_class sc ON sc.oid = con.conrelid JOIN pg_namespace sn ON sn.oid = sc.relnamespace
+            JOIN pg_class tc ON tc.oid = con.confrelid JOIN pg_namespace tn ON tn.oid = tc.relnamespace
+            WHERE con.contype = 'f' AND (sn.nspname = $1 OR tn.nspname = $1)
+            ORDER BY 2, 3, 1
+            """,
+            schema,
+        )
+        oids = [r["oid"] for r in rels]
+        # tables in other schemas that are linked to this one get their key columns too
+        ext = sorted({(f["to_schema"], f["to_table"]) for f in fks if f["to_schema"] != schema}
+                     | {(f["from_schema"], f["from_table"]) for f in fks if f["from_schema"] != schema})
+        ext_rows = []
+        if ext:
+            ext_rows = await conn.fetch(
+                """
+                SELECT c.oid, n.nspname AS schema, c.relname AS name, c.relkind::text AS kind
+                FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+                WHERE (n.nspname, c.relname) IN (SELECT * FROM unnest($1::text[], $2::text[]))
+                """,
+                [e[0] for e in ext], [e[1] for e in ext],
+            )
+        cols = await conn.fetch(
+            """
+            SELECT a.attrelid AS oid, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type,
+                   NOT a.attnotnull AS nullable, COALESCE(a.attnum = ANY(i.indkey), false) AS pk
+            FROM pg_attribute a
+            LEFT JOIN pg_index i ON i.indrelid = a.attrelid AND i.indisprimary
+            WHERE a.attrelid = ANY($1::oid[]) AND a.attnum > 0 AND NOT a.attisdropped
+            ORDER BY a.attrelid, a.attnum
+            """,
+            oids + [r["oid"] for r in ext_rows],
+        )
+    by_oid: dict[int, list] = {}
+    for c in cols:
+        by_oid.setdefault(c["oid"], []).append({"name": c["name"], "type": c["type"], "nullable": c["nullable"], "pk": c["pk"]})
+    actions = {"a": "NO ACTION", "r": "RESTRICT", "c": "CASCADE", "n": "SET NULL", "d": "SET DEFAULT"}
+    return {
+        "schema": schema,
+        "tables": [{"schema": schema, "name": r["name"], "kind": r["kind"], "row_estimate": r["row_estimate"],
+                    "comment": r["comment"], "columns": by_oid.get(r["oid"], []), "external": False} for r in rels],
+        "external": [{"schema": r["schema"], "name": r["name"], "kind": r["kind"], "columns": by_oid.get(r["oid"], []),
+                      "external": True} for r in ext_rows],
+        "foreign_keys": [{**{k: f[k] for k in ("name", "from_schema", "from_table", "to_schema", "to_table")},
+                          "from_columns": list(f["from_columns"]), "to_columns": list(f["to_columns"]),
+                          "on_delete": actions.get(f["on_delete"], f["on_delete"]),
+                          "on_update": actions.get(f["on_update"], f["on_update"])} for f in fks],
+    }

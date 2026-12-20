@@ -80,6 +80,8 @@ const ICONS = {
   chevronDown: '<path d="M6 9l6 6 6-6"/>',
   bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
   dot: '<circle cx="12" cy="12" r="3"/>',
+  share: '<rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><path d="M10 6h4M6.5 9v6a3 3 0 0 0 3 3H14"/>',
+  minus: '<path d="M5 12h14"/>',
 };
 const GOOGLE_G = '<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg>';
 function icon(name, size) {
@@ -347,6 +349,7 @@ function parseRoute() {
     const db = parts[1];
     if (parts[2] === 'sql') return { page: 'sql', db };
     if (parts[2] === 'access') return { page: 'access', db };
+    if (parts[2] === 'diagram') return { page: 'diagram', db, schema: parts[3] || null };
     if (parts[2] === 't' && parts[3] && parts[4]) return { page: 'table', db, schema: parts[3], table: parts[4], tab: parts[5] || 'data' };
     return { page: 'db', db };
   }
@@ -366,6 +369,7 @@ const link = {
   db: (db) => `#/db/${enc(db)}`,
   sql: (db) => `#/db/${enc(db)}/sql`,
   access: (db) => `#/db/${enc(db)}/access`,
+  diagram: (db, schema) => `#/db/${enc(db)}/diagram` + (schema ? '/' + enc(schema) : ''),
   table: (db, s, t, tab = 'data') => `#/db/${enc(db)}/t/${enc(s)}/${enc(t)}/${tab}`,
 };
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
@@ -706,7 +710,7 @@ function renderSidebar() {
     h('div', { class: 'side-scroll' },
       h('nav', { class: 'nav', 'aria-label': 'Primary' },
         navItem(link.overview(), 'dashboard', 'Overview', 'overview'),
-        navItem(link.databases(), 'db', 'Databases', 'databases,db,access,table'),
+        navItem(link.databases(), 'db', 'Databases', 'databases,db,access,table,diagram'),
         navItem(link.sql(state.db), 'terminal', 'SQL console', 'sql'),
         navItem(link.roles(), 'users', 'Roles & access', 'roles'),
         navItem(link.keys(), 'key', 'API keys', 'keys'),
@@ -813,7 +817,7 @@ async function route() {
   if (r.page === 'setup') { renderSetup(); return; }
   if (!$shell) { renderShell(); startPolling(); }
   renderSidebar();
-  const views = { overview: viewOverview, databases: viewDatabases, roles: viewRoles, keys: viewKeys, backups: viewBackups, connect: viewConnect, redis: viewRedis, redisProject: viewRedisProject, access: viewAccess, db: viewDb, sql: viewSql, table: viewTable, activity: viewActivity, settings: viewSettings };
+  const views = { overview: viewOverview, databases: viewDatabases, roles: viewRoles, keys: viewKeys, backups: viewBackups, connect: viewConnect, redis: viewRedis, redisProject: viewRedisProject, access: viewAccess, db: viewDb, sql: viewSql, table: viewTable, activity: viewActivity, settings: viewSettings, diagram: viewDiagram };
   try {
     await views[r.page](r, seq);
   } catch (e) {
@@ -831,6 +835,7 @@ function openPalette() {
     ['Roles & access', link.roles(), 'users'], ['API keys', link.keys(), 'key'], ['Backups & restore', link.backups(), 'archive'],
     ['Connection guide', link.connect(), 'plug'], ['Redis projects', link.redis(), 'layers'],
     ['Activity log', link.activity(), 'history'], ['Settings', link.settings('general'), 'settings'],
+    ['Relationships diagram' + (state.db ? ' · ' + state.db : ''), link.diagram(state.db, state.schema), 'share'],
     ['Authentication settings', link.settings('auth'), 'lock'], ['About & updates', link.settings('about'), 'info'],
   ];
   const input = h('input', { placeholder: 'Search tables, databases and pages…', 'aria-label': 'Search', autocomplete: 'off', spellcheck: 'false' });
@@ -1493,6 +1498,7 @@ async function viewAccess(r, seq) {
         h('td', null, s.mismatched ? h('span', { class: 'badge danger' }, `${s.mismatched} not owned by ${a.owner}`) : h('span', { class: 'badge ok' }, 'ok')))))));
 
   setMain({
+    tabs: dbTabs(r.db, 'access'),
     title: 'Access & ownership', crumbs,
     sub: h('span', null, h('span', { class: 'mono' }, r.db), ' · owner ', h('strong', null, a.owner)),
     badges: o.mismatched ? h('span', { class: 'badge danger' }, `${o.mismatched} ownership issue(s)`) : h('span', { class: 'badge ok' }, 'ownership ok'),
@@ -2842,8 +2848,9 @@ async function viewDb(r, seq) {
   setMain({
     title: r.db,
     crumbs: [['Databases', link.databases()]],
+    tabs: dbTabs(r.db, 'db'),
     actions: [
-      btn('Access & ownership', () => go(link.access(r.db)), { icon: 'shield' }),
+      btn('Relationships', () => go(link.diagram(r.db, state.schema)), { icon: 'share' }),
       btn('SQL console', () => go(link.sql(r.db)), { icon: 'sql' }),
       btn('Backup', () => backupModal(r.db), { icon: 'download' }),
       btn('New table', () => newTableModal(), { class: 'primary', icon: 'plus' }),
@@ -4235,6 +4242,334 @@ function actRow(a) {
     h('td', { class: 'mono muted' }, a.database || '—'),
     h('td', { class: 'when', title: (a.ip ? 'IP ' + a.ip + ' · ' : '') + when.toLocaleString() }, when.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' ' + when.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
       h('div', { class: 'faint small' }, since(a.at) + ' ago')));
+}
+
+// ============================================================ relationship diagram (ER)
+function dbTabs(db, active) {
+  return h('div', { class: 'tabs db-tabs' },
+    h('a', { href: link.db(db), class: active === 'db' ? 'active' : null }, icon('table', 15), 'Tables'),
+    h('a', { href: link.diagram(db), class: active === 'diagram' ? 'active' : null }, icon('share', 15), 'Relationships'),
+    h('a', { href: link.access(db), class: active === 'access' ? 'active' : null }, icon('shield', 15), 'Access & ownership'));
+}
+
+const ERD = { W: 248, HEAD: 34, ROW: 22, PAD: 6, GX: 150, GXW: 40, GY: 28 };
+
+// Layered layout: referenced ("parent") tables to the left, tables holding the foreign
+// keys to the right; within a layer, nodes are ordered by the position of what they
+// link to (barycenter sweeps). Tall layers wrap into extra columns. Tables without
+// any foreign key go into a grid after the linked part.
+function erdLayout(nodes, edges) {
+  const parents = new Map(nodes.map(n => [n.id, new Set()]));
+  const children = new Map(nodes.map(n => [n.id, new Set()]));
+  for (const e of edges) {
+    if (e.from === e.to || !parents.has(e.from) || !parents.has(e.to)) continue;
+    parents.get(e.from).add(e.to); children.get(e.to).add(e.from);
+  }
+  const linked = nodes.filter(n => parents.get(n.id).size || children.get(n.id).size);
+  const isolated = nodes.filter(n => !parents.get(n.id).size && !children.get(n.id).size);
+  const rank = new Map(); const visiting = new Set();
+  const rk = (id) => {
+    if (rank.has(id)) return rank.get(id);
+    if (visiting.has(id)) return 0;
+    visiting.add(id);
+    let r = 0;
+    for (const p of parents.get(id)) r = Math.max(r, rk(p) + 1);
+    visiting.delete(id); rank.set(id, r);
+    return r;
+  };
+  linked.forEach(n => rk(n.id));
+  const layers = [];
+  for (const n of linked) (layers[rank.get(n.id)] = layers[rank.get(n.id)] || []).push(n);
+  for (const L of layers) L.sort((a, b) => children.get(b.id).size - children.get(a.id).size || a.id.localeCompare(b.id));
+  const pos = new Map();
+  const index = () => layers.forEach(L => L && L.forEach((n, i) => pos.set(n.id, i / Math.max(1, L.length - 1))));
+  index();
+  const bary = (n, rel) => { const ps = [...rel.get(n.id)].filter(id => pos.has(id)); return ps.length ? ps.reduce((s, id) => s + pos.get(id), 0) / ps.length : pos.get(n.id); };
+  for (let it = 0; it < 6; it++) {
+    for (let l = 1; l < layers.length; l++) if (layers[l]) { layers[l].sort((a, b) => bary(a, parents) - bary(b, parents)); index(); }
+    for (let l = layers.length - 2; l >= 0; l--) if (layers[l]) { layers[l].sort((a, b) => bary(a, children) - bary(b, children)); index(); }
+  }
+  const area = nodes.reduce((s, n) => s + (ERD.W + ERD.GXW) * (n.h + ERD.GY), 0);
+  const H = Math.max(1100, Math.sqrt(area) * 1.15);
+  let x = 0;
+  for (const L of layers) {
+    if (!L) continue;
+    let y = 0; let cx = x;
+    const total = L.reduce((s, n) => s + n.h + ERD.GY, 0);
+    if (total <= H) y = Math.max(0, (Math.min(H, total) - total) / 2);
+    for (const n of L) {
+      if (y > 0 && y + n.h > H) { cx += ERD.W + ERD.GXW; y = 0; }
+      n.x = cx; n.y = y; y += n.h + ERD.GY;
+    }
+    x = cx + ERD.W + ERD.GX;
+  }
+  // unlinked tables: a grid after the linked part
+  let gx = linked.length ? x : 0; let gy = 0;
+  const gridH = linked.length ? H : Math.max(900, Math.sqrt(area) * 0.9);
+  for (const n of isolated) {
+    if (gy > 0 && gy + n.h > gridH) { gx += ERD.W + ERD.GXW; gy = 0; }
+    n.x = gx; n.y = gy; gy += n.h + ERD.GY;
+  }
+  return { linked: linked.length, isolated: isolated.length };
+}
+
+async function viewDiagram(r, seq) {
+  const db = r.db;
+  const schema = r.schema || state.schema || 'public';
+  const crumbs = [['Databases', link.databases()], [db, link.db(db), true]];
+  setMain({ title: 'Relationships', crumbs, flush: true, tabs: dbTabs(db, 'diagram'), loading: true });
+  const prefs = store.get('erd', { keys: false, unlinked: true, views: false });
+  const [data, schemas] = await Promise.all([
+    GET(`/api/db/${enc(db)}/relationships` + qs({ schema, views: prefs.views ? 'true' : null })),
+    GET(`/api/db/${enc(db)}/schemas`).catch(() => state.schemas),
+  ]);
+  if (seq !== renderSeq) return;
+
+  const keyOf = (s, t) => s + '.' + t;
+  const fkCols = new Map(); // table key -> Map(col -> fk)
+  for (const f of data.foreign_keys) {
+    const k = keyOf(f.from_schema, f.from_table);
+    if (!fkCols.has(k)) fkCols.set(k, new Map());
+    f.from_columns.forEach(c => fkCols.get(k).set(c, f));
+  }
+  const refCols = new Map(); // columns other tables point at
+  for (const f of data.foreign_keys) {
+    const k = keyOf(f.to_schema, f.to_table);
+    if (!refCols.has(k)) refCols.set(k, new Set());
+    f.to_columns.forEach(c => refCols.get(k).add(c));
+  }
+  const all = [...data.tables, ...data.external].map(t => ({ ...t, id: keyOf(t.schema, t.name) }));
+  const byId = new Map(all.map(t => [t.id, t]));
+  const edges = data.foreign_keys.map(f => ({ fk: f, from: keyOf(f.from_schema, f.from_table), to: keyOf(f.to_schema, f.to_table) })).filter(e => byId.has(e.from) && byId.has(e.to));
+  const degree = new Map(all.map(t => [t.id, 0]));
+  edges.forEach(e => { degree.set(e.from, degree.get(e.from) + 1); if (e.to !== e.from) degree.set(e.to, degree.get(e.to) + 1); });
+
+  const viewport = h('div', { class: 'erd-viewport', tabindex: '0' });
+  const world = h('div', { class: 'erd-world' });
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('class', 'erd-edges');
+  world.appendChild(svg);
+  viewport.appendChild(world);
+  const listEl = h('div', { class: 'erd-list' });
+  const search = h('input', { class: 'input sm', placeholder: 'Find a table or column', 'aria-label': 'Find a table or column' });
+  const zoomLabel = h('span', { class: 'erd-zoom-label' }, '100%');
+  let tx = 0, ty = 0, k = 1;
+  let visible = [];
+  let nodeEls = new Map(); let edgeEls = [];
+
+  const apply = () => { world.style.transform = `translate(${tx}px, ${ty}px) scale(${k})`; zoomLabel.textContent = Math.round(k * 100) + '%'; };
+  const zoomAt = (px, py, f) => {
+    const nk = Math.max(0.08, Math.min(2.5, k * f));
+    tx = px - (px - tx) * (nk / k); ty = py - (py - ty) * (nk / k); k = nk; apply();
+  };
+  const fit = () => {
+    if (!visible.length) return;
+    const minX = Math.min(...visible.map(n => n.x)); const minY = Math.min(...visible.map(n => n.y));
+    const maxX = Math.max(...visible.map(n => n.x + ERD.W)); const maxY = Math.max(...visible.map(n => n.y + n.h));
+    const vw = viewport.clientWidth || 1000; const vh = viewport.clientHeight || 600;
+    k = Math.max(0.08, Math.min(1, (vw - 60) / (maxX - minX), (vh - 60) / (maxY - minY)));
+    tx = (vw - (maxX - minX) * k) / 2 - minX * k; ty = (vh - (maxY - minY) * k) / 2 - minY * k; apply();
+  };
+  const centerOn = (n) => {
+    const vw = viewport.clientWidth; const vh = viewport.clientHeight;
+    k = Math.max(k, 0.85);
+    tx = vw / 2 - (n.x + ERD.W / 2) * k; ty = vh / 2 - (n.y + Math.min(n.h, vh / k) / 2) * k; apply();
+    const el = nodeEls.get(n.id);
+    if (el) { el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
+  };
+
+  function shownColumns(t) {
+    if (!prefs.keys) return { cols: t.columns, hidden: 0 };
+    const fk = fkCols.get(t.id) || new Map(); const ref = refCols.get(t.id) || new Set();
+    const cols = t.columns.filter(c => c.pk || fk.has(c.name) || ref.has(c.name));
+    return { cols, hidden: t.columns.length - cols.length };
+  }
+
+  function draw() {
+    for (const el of world.querySelectorAll('.erd-node')) el.remove();
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    nodeEls = new Map(); edgeEls = [];
+    visible = all.filter(t => prefs.unlinked || degree.get(t.id) > 0);
+    for (const t of visible) {
+      const { cols, hidden } = shownColumns(t);
+      t.shown = cols;
+      t.h = ERD.HEAD + cols.length * ERD.ROW + (hidden ? ERD.ROW : 0) + ERD.PAD;
+    }
+    const stats = erdLayout(visible, edges);
+    const maxX = Math.max(0, ...visible.map(n => n.x + ERD.W)) + 200;
+    const maxY = Math.max(0, ...visible.map(n => n.y + n.h)) + 200;
+    svg.setAttribute('width', maxX); svg.setAttribute('height', maxY);
+
+    for (const t of visible) {
+      const fk = fkCols.get(t.id) || new Map();
+      const el = h('div', { class: 'erd-node' + (t.external ? ' ext' : '') + (degree.get(t.id) ? '' : ' lonely'), style: { left: t.x + 'px', top: t.y + 'px', width: ERD.W + 'px' }, 'data-id': t.id },
+        h('div', { class: 'erd-head', title: (t.external ? t.schema + '.' : '') + t.name + (t.comment ? ' · ' + t.comment : '') },
+          icon(t.kind === 'v' || t.kind === 'm' ? 'view' : 'table', 13),
+          h('span', { class: 'nm' }, t.external ? t.schema + '.' + t.name : t.name),
+          h('span', { class: 'rc' }, t.external ? 'other schema' : (t.kind === 'v' ? 'view' : t.row_estimate ? shortNum(t.row_estimate) : ''))),
+        t.shown.map(c => {
+          const f = fk.get(c.name);
+          return h('div', { class: 'erd-col' + (c.pk ? ' pk' : '') + (f ? ' fk' : ''), 'data-col': c.name,
+            title: f ? `${c.name} → ${f.to_schema === schema ? '' : f.to_schema + '.'}${f.to_table}.${f.to_columns.join(', ')} (on delete ${f.on_delete.toLowerCase()})` : `${c.name} ${c.type}${c.nullable ? '' : ' not null'}` },
+            h('span', { class: 'kk' }, c.pk ? 'PK' : f ? 'FK' : ''),
+            h('span', { class: 'cn' }, c.name), h('span', { class: 'ct' }, c.type + (c.nullable ? '' : ' !')));
+        }),
+        t.shown.length < t.columns.length ? h('div', { class: 'erd-more' }, `+${t.columns.length - t.shown.length} more column${t.columns.length - t.shown.length === 1 ? '' : 's'}`) : null);
+      world.appendChild(el);
+      nodeEls.set(t.id, el);
+    }
+    const rowY = (t, col) => {
+      const i = t.shown.findIndex(c => c.name === col);
+      return t.y + (i < 0 ? ERD.HEAD / 2 : ERD.HEAD + i * ERD.ROW + ERD.ROW / 2);
+    };
+    for (const e of edges) {
+      const a = byId.get(e.from); const b = byId.get(e.to);
+      if (!nodeEls.has(a.id) || !nodeEls.has(b.id)) continue;
+      const ay = rowY(a, e.fk.from_columns[0]); const by = rowY(b, e.fk.to_columns[0]);
+      let d; let sx; let ex;
+      if (a === b) { sx = a.x + ERD.W; ex = sx; d = `M${sx},${ay} C${sx + 60},${ay} ${sx + 60},${by} ${ex},${by}`; }
+      else {
+        let sdir; let edir;
+        if (a.x > b.x + ERD.W) { sx = a.x; sdir = -1; ex = b.x + ERD.W; edir = 1; }
+        else if (a.x + ERD.W < b.x) { sx = a.x + ERD.W; sdir = 1; ex = b.x; edir = -1; }
+        else { sx = a.x + ERD.W; sdir = 1; ex = b.x + ERD.W; edir = 1; }
+        const dx = Math.max(50, Math.abs(ex - sx) / 2);
+        d = `M${sx},${ay} C${sx + sdir * dx},${ay} ${ex + edir * dx},${by} ${ex},${by}`;
+      }
+      const g = document.createElementNS(svgNS, 'g');
+      g.setAttribute('class', 'erd-edge');
+      const p = document.createElementNS(svgNS, 'path'); p.setAttribute('d', d);
+      const title = document.createElementNS(svgNS, 'title');
+      title.textContent = `${e.fk.from_table}(${e.fk.from_columns.join(', ')}) → ${e.fk.to_table}(${e.fk.to_columns.join(', ')}) · ${e.fk.name}`;
+      const c1 = document.createElementNS(svgNS, 'circle'); c1.setAttribute('cx', sx); c1.setAttribute('cy', ay); c1.setAttribute('r', 3);
+      const c2 = document.createElementNS(svgNS, 'circle'); c2.setAttribute('cx', ex); c2.setAttribute('cy', by); c2.setAttribute('r', 4.5); c2.setAttribute('class', 'one');
+      g.append(title, p, c1, c2);
+      svg.appendChild(g);
+      edgeEls.push({ e, g });
+    }
+    drawList();
+    paintSearch();
+    clear(statsEl).append(`${data.tables.length} table${data.tables.length === 1 ? '' : 's'} · ${data.foreign_keys.length} foreign key${data.foreign_keys.length === 1 ? '' : 's'}${stats.isolated ? ' · ' + stats.isolated + ' not linked' : ''}${data.external.length ? ' · ' + data.external.length + ' from other schemas' : ''}`);
+  }
+
+  // hover: light up a table's links
+  const related = (id) => {
+    const ids = new Set([id]);
+    for (const { e } of edgeEls) if (e.from === id || e.to === id) { ids.add(e.from); ids.add(e.to); }
+    return ids;
+  };
+  const focus = (id) => {
+    world.classList.toggle('focusing', !!id);
+    const ids = id ? related(id) : new Set();
+    nodeEls.forEach((el, nid) => { el.classList.toggle('rel', ids.has(nid)); el.classList.toggle('self', nid === id); });
+    for (const { e, g } of edgeEls) g.classList.toggle('rel', !!id && (e.from === id || e.to === id));
+    if (id) for (const { g } of edgeEls) if (g.classList.contains('rel')) svg.appendChild(g);
+  };
+  world.addEventListener('mouseover', (ev) => { const n = ev.target.closest('.erd-node'); if (!dragging) focus(n ? n.dataset.id : null); });
+  world.addEventListener('mouseleave', () => focus(null));
+
+  // pan (drag), zoom (Ctrl/⌘ + wheel or pinch), scroll to pan; a click without a drag opens the table
+  let dragging = false; let moved = 0; let last = null;
+  viewport.addEventListener('mousedown', (ev) => {
+    if (ev.button !== 0) return;
+    dragging = true; moved = 0; last = [ev.clientX, ev.clientY]; viewport.classList.add('grabbing');
+  });
+  const move = (ev) => {
+    if (!document.body.contains(viewport)) { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); return; }
+    if (!dragging) return;
+    tx += ev.clientX - last[0]; ty += ev.clientY - last[1]; moved += Math.abs(ev.clientX - last[0]) + Math.abs(ev.clientY - last[1]);
+    last = [ev.clientX, ev.clientY]; apply();
+  };
+  window.addEventListener('mousemove', move);
+  const up = (ev) => {
+    if (!dragging) return;
+    dragging = false; viewport.classList.remove('grabbing');
+    if (!document.body.contains(viewport)) { window.removeEventListener('mouseup', up); window.removeEventListener('mousemove', move); return; }
+    const n = ev.target.closest && ev.target.closest('.erd-node');
+    if (n && moved < 5) {
+      const t = byId.get(n.dataset.id);
+      go(link.table(db, t.schema, t.name, 'structure'));
+    }
+  };
+  window.addEventListener('mouseup', up);
+  viewport.addEventListener('wheel', (ev) => {
+    ev.preventDefault();
+    const rect = viewport.getBoundingClientRect();
+    if (ev.ctrlKey || ev.metaKey) zoomAt(ev.clientX - rect.left, ev.clientY - rect.top, Math.exp(-ev.deltaY * 0.008));
+    else { tx -= ev.deltaX; ty -= ev.deltaY; apply(); }
+  }, { passive: false });
+  viewport.addEventListener('keydown', (ev) => {
+    if (ev.target !== viewport) return;
+    const c = [viewport.clientWidth / 2, viewport.clientHeight / 2];
+    if (ev.key === '+' || ev.key === '=') zoomAt(c[0], c[1], 1.2);
+    else if (ev.key === '-') zoomAt(c[0], c[1], 1 / 1.2);
+    else if (ev.key === '0') fit();
+  });
+
+  // side list + search
+  function matches(t, q) { return !q || t.name.toLowerCase().includes(q) || t.columns.some(c => c.name.toLowerCase().includes(q)); }
+  function drawList() {
+    clear(listEl);
+    const q = search.value.trim().toLowerCase();
+    const items = visible.filter(t => matches(t, q)).sort((a, b) => (a.external - b.external) || a.name.localeCompare(b.name));
+    if (!items.length) listEl.appendChild(h('div', { class: 'empty' }, 'No match'));
+    for (const t of items) {
+      listEl.appendChild(h('button', { type: 'button', class: 'it', onclick: () => { centerOn(t); focus(t.id); }, onmouseenter: () => focus(t.id), onmouseleave: () => focus(null) },
+        icon(t.kind === 'v' || t.kind === 'm' ? 'view' : 'table', 13),
+        h('span', { class: 'nm' }, t.external ? t.schema + '.' + t.name : t.name),
+        h('span', { class: 'n', title: 'Foreign keys to and from this table' }, degree.get(t.id) ? String(degree.get(t.id)) : '–')));
+    }
+  }
+  function paintSearch() {
+    const q = search.value.trim().toLowerCase();
+    world.classList.toggle('searching', !!q);
+    nodeEls.forEach((el, id) => el.classList.toggle('match', !!q && matches(byId.get(id), q)));
+    nodeEls.forEach((el) => el.querySelectorAll('.erd-col').forEach(c => c.classList.toggle('hit', !!q && c.dataset.col.toLowerCase().includes(q))));
+  }
+  search.addEventListener('input', () => { drawList(); paintSearch(); });
+  search.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter') { const q = search.value.trim().toLowerCase(); const t = visible.find(x => matches(x, q)); if (t) centerOn(t); }
+    if (ev.key === 'Escape') { search.value = ''; drawList(); paintSearch(); }
+  });
+
+  const toggle = (label, keyName, onChange, title) => {
+    const c = checkbox(label, prefs[keyName], { onchange: (e) => { prefs[keyName] = e.target.checked; store.set('erd', prefs); onChange(); } });
+    c.title = title; return c;
+  };
+  const statsEl = h('span', { class: 'faint small' });
+  const schemaSel = select(schemas.map(s => [s.name, `${s.name} (${s.tables})`]), schema, { class: 'input sm', style: { width: 'auto' }, 'aria-label': 'Schema', onchange: (e) => go(link.diagram(db, e.target.value)) });
+  const toolbar = h('div', { class: 'toolbar' },
+    h('span', { class: 'small muted' }, 'Schema'), schemaSel,
+    h('span', { class: 'vsep' }),
+    toggle('Keys only', 'keys', () => { draw(); fit(); }, 'Show only primary key, foreign key and referenced columns'),
+    toggle('Unlinked tables', 'unlinked', () => { draw(); fit(); }, 'Show tables that have no foreign keys'),
+    toggle('Views', 'views', () => route(), 'Include views and materialized views'),
+    h('span', { class: 'grow' }), statsEl);
+  const zoomBar = h('div', { class: 'erd-zoom' },
+    btn('', () => zoomAt(viewport.clientWidth / 2, viewport.clientHeight / 2, 1 / 1.25), { class: 'sm ghost icon', icon: 'minus', title: 'Zoom out (−)' }),
+    zoomLabel,
+    btn('', () => zoomAt(viewport.clientWidth / 2, viewport.clientHeight / 2, 1.25), { class: 'sm ghost icon', icon: 'plus', title: 'Zoom in (+)' }),
+    h('span', { class: 'vsep' }),
+    btn('Fit', fit, { class: 'sm ghost', title: 'Fit to screen (0)' }));
+  const legend = h('div', { class: 'erd-legend' },
+    h('span', null, h('b', { class: 'kk pk' }, 'PK'), 'primary key'), h('span', null, h('b', { class: 'kk fk' }, 'FK'), 'foreign key'),
+    h('span', null, h('i', { class: 'ln' }), 'links to'), h('span', { class: 'faint' }, 'Drag to move · scroll to pan · ' + (IS_MAC ? '⌘' : 'Ctrl') + ' + scroll to zoom · click a table to open it'));
+
+  setMain({
+    title: 'Relationships',
+    crumbs,
+    flush: true,
+    sub: h('span', null, 'How the tables in ', h('span', { class: 'mono' }, db + '.' + schema), ' link to each other through foreign keys'),
+    actions: [btn('Refresh', () => route(), { icon: 'refresh' })],
+    tabs: dbTabs(db, 'diagram'),
+    body: [toolbar, h('div', { class: 'erd-layout' },
+      h('div', { class: 'erd-stage' }, viewport, zoomBar, legend,
+        !data.tables.length ? h('div', { class: 'erd-empty' }, 'No tables in this schema.') : null),
+      h('aside', { class: 'erd-side' }, h('div', { class: 'side-search' }, h('div', { class: 'searchbox' }, icon('search', 13), search)), listEl))],
+  });
+  draw();
+  requestAnimationFrame(fit);
 }
 
 // ============================================================ boot
