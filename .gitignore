@@ -9,3 +9,4 @@ __pycache__/
 .env.example
 .dockerignore
 nginx/
+node_modules/
