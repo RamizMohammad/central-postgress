@@ -1,12 +1,12 @@
 # central-postgres
 
-A small server + web panel for managing a **Render Postgres** instance (works with any Postgres 13+).
+A self-hosted server + web panel for managing PostgreSQL (13+). One team runs one instance on its own server with Docker; there is no sign-up, billing or hosted service.
 
 - **Web panel** — create/rename/drop databases, schemas, tables, columns, indexes, constraints and extensions; browse, filter, sort, insert, edit and delete rows; CSV import/export; SQL console; roles, passwords and access grants; live connections; per-database `pg_dump` downloads; **full-server backup & restore** (every database, role, password, grant and API key in one file, restorable on a fresh server from the panel).
 - **REST API** — everything the panel does is a JSON endpoint, so your other services can use it too (API-key auth). Interactive docs at `/api/docs`.
 - **One DB + one user per app** — "New database" can create a dedicated login user that owns it and hands you a ready-to-use `DATABASE_URL`.
 
-Stack: FastAPI + asyncpg, plain HTML/CSS/JS panel (no build step), Docker.
+Stack: FastAPI + asyncpg, plain HTML/CSS/JS panel (no build step to run it), Docker. The SQL console's editor is a prebuilt CodeMirror bundle in `static/vendor/` (see "Rebuilding the SQL editor" below).
 
 ```
 central-postgres/
@@ -17,13 +17,17 @@ central-postgres/
 │   ├── db.py            lazy asyncpg pool per database
 │   ├── catalog.py       pg_catalog lookups
 │   ├── sqlutil.py       identifier quoting, type validation
+│   ├── instance.py      instance settings, activity log, version & update check
+│   ├── audit.py         middleware that writes the activity log
 │   └── routers/
 │       ├── server.py    overview, databases, roles, grants
 │       ├── tables.py    schemas, extensions, tables, columns, indexes, constraints
 │       ├── rows.py      row CRUD, CSV import/export, pg_dump
 │       ├── backup.py    backup & restore endpoints
-│       └── sql.py       SQL console, kill connection
-├── static/              the panel (index.html, app.js, styles.css)
+│       ├── sql.py       SQL console, autocomplete catalog, kill connection
+│       └── instance.py  settings, about & updates, activity log endpoints
+├── static/              the panel (index.html, app.js, styles.css, vendor/sql-editor.js)
+├── frontend/sql-editor/ source of the SQL editor bundle (CodeMirror 6)
 ├── Dockerfile · docker-compose.yml · render.yaml
 └── .env.example
 ```
@@ -114,7 +118,13 @@ How it works: server-side OAuth code flow (no Google scripts in the browser). Th
 
 ## 4. Using the panel
 
-Search with **⌘K / Ctrl K** to jump to any table, database or page. The theme button in the top bar switches between system, light and dark.
+**First run.** The first time someone signs in, a short setup opens: name the instance (shown in the sidebar, the log-in page and the browser tab), set the panel URL and default theme, then it checks the database connection (version, superuser / CREATEDB / CREATEROLE rights, backup tools) and shows how sign-in is configured. *Skip setup* works too; run it again from **Settings → General**.
+
+Every page has the same top bar: breadcrumb, search with **⌘K / Ctrl K** (jump to any table, database or page), a database health pill, an *Update available* pill when a newer release exists, the theme button (system / light / dark), notifications and your account menu.
+
+- **Settings** — *General* (instance name, panel URL, default theme), *Authentication* (read-only view of the `.env` sign-in settings), *Backups* (schedule, storage path, disk space, tools), *About & updates* (version, image tag, uptime, PostgreSQL server and client versions, latest release, the update command), *Danger zone* (clear the activity log, reset first-run setup).
+- **Activity log** — who changed what, from the panel or with an admin API key: databases, schemas, tables, columns, indexes, rows, roles and grants, API keys, backups and restores, Redis, settings, sign-ins (including failed ones). Filter by member, action or text; export CSV. Request bodies are never stored: only names (e.g. `public.orders`), and for the SQL console only the statement kinds (`CREATE TABLE, INSERT`), never the SQL text, so passwords in `ALTER ROLE … PASSWORD` stay out. Read-only queries aren't logged. Kept `ACTIVITY_RETENTION_DAYS` (default 180) days, in the metadata database, so full backups include it.
+- **Notifications** (bell) — changes made by other people or keys, failed sign-ins, and finished or failed backup jobs.
 
 - **Overview** — status, version, uptime, connection usage, cache hit ratio, transactions, health checks, largest databases, live connections (with *Terminate*).
 - **Databases** — create (optionally with its own owner user + generated password + connection URL), rename, change owner, comment, back up (`.sql` or `.dump`), drop (type-to-confirm; optionally drop the owner role too).
@@ -123,9 +133,13 @@ Search with **⌘K / Ctrl K** to jump to any table, database or page. The theme 
 - **Table → Data** — paginated grid, click a header to sort, full-row search, filter builder (`=`, `≠`, `<`, `>`, contains, LIKE, in, is null…) shown as removable chips, click a row to open it in the side panel (edit, copy as JSON, duplicate, delete), bulk select with export/delete, CSV export/import.
 - **Table → Structure** — add/edit/drop columns (type changes with optional `USING`), indexes (btree/gin/gist/brin/hash, unique, partial, concurrent), constraints (FK with ON DELETE/UPDATE, unique, check, PK), rename/move schema, comment, VACUUM ANALYZE, truncate, drop.
 - **Table → Definition** — reconstructed `CREATE TABLE` + indexes.
-- **SQL console** — Ctrl/⌘+Enter runs the selection or everything; multi-statement scripts; EXPLAIN ANALYZE; result CSV export; history; snippets; load a `.sql` file (≤5 MB).
+- **SQL console** — a real SQL editor (CodeMirror 6, works offline):
+  - PostgreSQL highlighting, line numbers, bracket matching, auto-closing quotes, multi-cursor, search & replace (Ctrl/⌘+F), comment toggle (Ctrl/⌘+/), **Format** (Ctrl/⌘+Shift+F).
+  - Autocomplete (as you type, or Ctrl+Space): keywords, types, built-in and your own functions, and the selected database's schemas, tables, views and columns. After `FROM`/`JOIN` it offers tables; after `table.` or an alias (`o.` in `FROM orders o`) that table's columns; after `DATABASE` the databases; after `TO` / `ROLE` / `OWNER TO` the roles. Short snippets too: `sel`, `ins`, `upd`, `del`, `ctab`, `cidx`, `tx`, `cte`.
+  - Statement detection: the status bar shows the line, which statement the cursor is in and its kind (`SELECT`, `CREATE INDEX`, …). **Ctrl/⌘+Enter** runs the selection or everything; **Ctrl/⌘+Shift+Enter** runs only the statement at the cursor. `UPDATE`/`DELETE` without `WHERE` asks before running. Errors are underlined at the position Postgres reports.
+  - Script tabs (kept in your browser per database), schema tree (double-click to insert a name, ▶ to select 100 rows), saved snippets, history with timings, **Explain** and **Explain analyze** with a plan view, result CSV export, open/download `.sql` files (≤5 MB), "Run as" owner or panel login.
 - **Connection guide** — copyable host/port/database, and step-by-step setups for Docker-network apps, the HTTP data API, DBeaver over SSH and Tailscale.
-- **Roles & permissions** — create roles, reset passwords, toggle LOGIN/CREATEDB/CREATEROLE, connection limits, and **Grant access**: read / write / full / revoke on every table in a schema, including tables created later.
+- **Roles & access** — create roles, reset passwords, toggle LOGIN/CREATEDB/CREATEROLE, connection limits, and **Grant access**: read / write / full / revoke on every table in a schema, including tables created later.
 
 ### Ownership & access (why migrations fail with "must be owner")
 
@@ -157,6 +171,30 @@ The panel's rule: **everything in a database belongs to the database owner.**
 Recommended setup per app: one database, owned by the app's login role
 (`darood`), which runs the migrations; give any other services `read` or
 `write` from Access & ownership.
+
+### Updating
+
+**Settings → About & updates** shows the running version and the latest GitHub release (checked every 6 hours, or on *Check now*). Update on the server, in the folder with `docker-compose.yml`:
+
+```bash
+git pull && docker compose up -d --build
+```
+
+| Variable | Default | What it does |
+|---|---|---|
+| `IMAGE_TAG` (build arg) | `local` | the image tag shown on the About page |
+| `UPDATE_REPO` | `RamizMohammad/central-postgress` | where to look for releases |
+| `UPDATE_CHECK` | `true` | `false` turns the check off (e.g. no internet) |
+| `UPDATE_COMMAND` | `git pull && docker compose up -d --build` | the command shown on the About page (use `docker compose pull && docker compose up -d` once the image is on Docker Hub) |
+| `ACTIVITY_RETENTION_DAYS` | `180` | how long activity log entries are kept |
+
+### Rebuilding the SQL editor
+
+`static/vendor/sql-editor.js` is committed, so running the panel needs no Node. To change the editor, edit `frontend/sql-editor/src/` and rebuild:
+
+```bash
+cd frontend/sql-editor && npm install && npm run build
+```
 
 ## 5. Central Redis (merged in)
 

@@ -5,6 +5,8 @@ services:
       args:
         # pg_dump/pg_restore version: same as (or newer than) your Postgres server's major version
         PG_MAJOR: "${PG_MAJOR:-18}"
+        # shown on Settings > About & updates
+        IMAGE_TAG: "${IMAGE_TAG:-local}"
     container_name: central-postgres-application
     env_file: .env
     environment:

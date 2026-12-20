@@ -45,8 +45,11 @@ RUN chmod -R a+rX /app
 
 USER appuser
 
+# Shown on Settings > About & updates, e.g. --build-arg IMAGE_TAG=ramizmohammad/central-postgres:2.0.0
+ARG IMAGE_TAG=local
 ENV PORT=8014 \
-    BACKUP_DIR=/data/backups
+    BACKUP_DIR=/data/backups \
+    IMAGE_TAG=${IMAGE_TAG}
 EXPOSE 8014
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
