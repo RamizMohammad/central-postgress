@@ -74,6 +74,12 @@ const ICONS = {
   folder: '<path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   book: '<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v14h-7"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  dashboard: '<rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/>',
+  chevronDown: '<path d="M6 9l6 6 6-6"/>',
+  bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+  dot: '<circle cx="12" cy="12" r="3"/>',
 };
 const GOOGLE_G = '<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg>';
 function icon(name, size) {
@@ -83,6 +89,8 @@ function icon(name, size) {
     html: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ''}</svg>`,
   });
 }
+// white database mark for the blue tile (.logo); SIZE is replaced by the caller
+const LOGO_MARK = '<svg width="SIZE" height="SIZE" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg>';
 const LOGO = '<svg width="28" height="28" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2f62ea"/><ellipse cx="16" cy="10" rx="8" ry="3.2" fill="white"/><path d="M8 10v12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V10" fill="none" stroke="white" stroke-width="2.2"/><path d="M8 16c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2" fill="none" stroke="white" stroke-width="2.2"/></svg>';
 
 function btn(label, onClick, opts = {}) {
@@ -312,6 +320,10 @@ const state = {
   tableFilter: '',
   grids: {},
   defaultDb: null,
+  instance: null,     // { name, version, settings, first_run }
+  publicInfo: null,   // what the log-in page shows
+  about: null,        // version + latest release (update pill)
+  conn: null,         // non-secret connection facts
 };
 let renderSeq = 0;
 const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
@@ -324,6 +336,9 @@ function parseRoute() {
   if (parts[0] === 'keys') return { page: 'keys' };
   if (parts[0] === 'backups') return { page: 'backups' };
   if (parts[0] === 'connect') return { page: 'connect' };
+  if (parts[0] === 'activity') return { page: 'activity' };
+  if (parts[0] === 'settings') return { page: 'settings', tab: parts[1] || 'general' };
+  if (parts[0] === 'setup') return { page: 'setup' };
   if (parts[0] === 'redis') {
     if (parts[1] === 'p' && parts[2]) return { page: 'redisProject', project: parts[2], tab: parts[3] || 'browser' };
     return { page: 'redis' };
@@ -344,6 +359,8 @@ const link = {
   keys: () => '#/keys',
   backups: () => '#/backups',
   connect: () => '#/connect',
+  activity: () => '#/activity',
+  settings: (tab = 'general') => `#/settings/${tab}`,
   redis: () => '#/redis',
   redisProject: (id, tab = 'browser') => `#/redis/p/${enc(id)}/${tab}`,
   db: (db) => `#/db/${enc(db)}`,
@@ -363,15 +380,16 @@ function applyTheme(t) {
 }
 function themeButton() {
   const b = h('button', { type: 'button', class: 'btn ghost icon' });
+  const current = () => store.get('theme', null) || (state.instance && state.instance.settings && state.instance.settings.default_theme) || (state.publicInfo && state.publicInfo.default_theme) || 'auto';
   const paint = () => {
-    const t = store.get('theme', 'auto');
+    const t = current();
     clear(b).appendChild(icon(THEMES[t][0]));
     b.title = THEMES[t][1] + ' (click to change)';
     b.setAttribute('aria-label', b.title);
   };
   b.addEventListener('click', () => {
     const order = ['auto', 'light', 'dark'];
-    applyTheme(order[(order.indexOf(store.get('theme', 'auto')) + 1) % 3]);
+    applyTheme(order[(order.indexOf(current()) + 1) % 3]);
     paint();
   });
   paint();
@@ -379,8 +397,13 @@ function themeButton() {
 }
 
 // ============================================================ login
+function instanceName() { return (state.instance && state.instance.name) || 'Central Postgres'; }
+function versionLabel() { return state.instance && state.instance.version ? 'v' + state.instance.version : ''; }
+function logoMark(size = 17) { return h('span', { class: 'logo', html: LOGO_MARK.replace(/SIZE/g, size) }); }
+
 async function renderLogin(message) {
   $shell = null;
+  stopPolling();
   const params = new URLSearchParams(location.search);
   if (params.get('auth_error')) {
     message = params.get('auth_error');
@@ -390,20 +413,26 @@ async function renderLogin(message) {
   if (!cfg) {
     try { cfg = state.authCfg = await api('GET', '/api/auth/config'); } catch { cfg = { password: true, google: false }; }
   }
+  if (!state.publicInfo) {
+    try { state.publicInfo = await api('GET', '/api/instance/public'); } catch { state.publicInfo = { name: 'Central Postgres', version: '' }; }
+    applyDefaultTheme(state.publicInfo.default_theme);
+  }
+  const info = state.publicInfo;
   clear($app);
   const err = h('div', { class: 'err', role: 'alert' }, message || '');
   let first = null;
   let form = null;
   if (cfg.password) {
-    const user = h('input', { class: 'input', name: 'username', autocomplete: 'username', value: 'admin' });
+    const user = h('input', { class: 'input', name: 'username', autocomplete: 'username', value: store.get('lastUser', '') });
     const pass = h('input', { class: 'input', name: 'password', type: 'password', autocomplete: 'current-password', placeholder: '••••••••' });
-    const submit = h('button', { class: 'btn primary block', type: 'submit' }, 'Sign in');
+    const submit = h('button', { class: 'btn primary block', type: 'submit' }, 'Log in');
     form = h('form', {
       onsubmit: async (e) => {
         e.preventDefault();
         submit.disabled = true; err.textContent = '';
         try {
           await api('POST', '/api/auth/login', { username: user.value, password: pass.value });
+          store.set('lastUser', user.value);
           await boot();
         } catch (ex) { err.textContent = ex.message; pass.select(); } finally { submit.disabled = false; }
       },
@@ -413,34 +442,178 @@ async function renderLogin(message) {
   const google = cfg.google && h('a', { class: 'btn google', href: '/api/auth/google/start' }, h('span', { html: GOOGLE_G, style: { display: 'inline-flex' } }), 'Continue with Google');
   const card = h('div', { class: 'login-card' },
     h('div', { class: 'head' },
-      h('span', { html: LOGO.replace(/28/g, '36') }),
-      h('div', null, h('h1', null, 'Sign in to central-postgres'), h('p', null, 'PostgreSQL administration panel'))),
-    h('div', { class: 'body' }, err, google, google && form && h('div', { class: 'divider' }, 'or use password'), form),
-    h('div', { class: 'foot' }, icon('lock', 14), cfg.google ? 'Only approved Google accounts can sign in.' : 'Sessions are signed and expire automatically.'));
-  $app.appendChild(h('div', { class: 'login' }, card, h('div', { class: 'login-under mono' }, location.host)));
+      logoMark(24),
+      h('div', null, h('h1', null, 'Log in to ' + (info.name || 'Central Postgres')), h('p', null, 'Self-hosted PostgreSQL panel'))),
+    h('div', { class: 'body' }, err, google, google && form && h('div', { class: 'divider' }, 'or'), form,
+      !cfg.password && !cfg.google ? h('div', { class: 'callout' }, 'No sign-in method is configured. Set ADMIN_PASSWORD or Google sign-in in .env.') : null));
+  $app.appendChild(h('div', { class: 'login' }, card,
+    h('div', { class: 'login-under' }, h('span', null, `Central Postgres${info.version ? ' v' + info.version : ''} · self-hosted`), h('span', null, '·'), h('span', { class: 'mono' }, location.host))));
   if (first) setTimeout(() => first.focus(), 20);
 }
 
 // ============================================================ shell
 const $app = document.getElementById('app');
-let $sidebar, $main, $shell, $content, $crumbs;
+let $sidebar, $main, $shell, $content, $crumbs, $topExtras;
 
 function renderShell() {
   clear($app);
   sidebarSig = '';
   $sidebar = h('aside', { class: 'sidebar' });
-  $crumbs = h('div', { class: 'crumbs' });
+  $crumbs = h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' });
   $content = h('div', { class: 'content' });
+  $topExtras = {
+    health: h('span', { class: 'pill health', title: 'Database connection' }, h('span', { class: 'dot idle' }), 'Checking…'),
+    update: h('a', { class: 'pill update', href: link.settings('about'), style: { display: 'none' } }, icon('upload', 14), 'Update available'),
+    bell: h('button', { type: 'button', class: 'btn ghost icon icon-btn', title: 'Notifications', 'aria-label': 'Notifications', onclick: (e) => openNotifications(e.currentTarget) }, icon('bell')),
+    user: h('button', { type: 'button', class: 'user-btn', onclick: (e) => openUserMenu(e.currentTarget) }),
+  };
+  paintUserButton();
   const topbar = h('header', { class: 'topbar' },
     btn('', () => $shell.classList.toggle('nav-open'), { class: 'ghost icon menu-btn', icon: 'menu', title: 'Menu' }),
     $crumbs,
     h('div', { class: 'spacer' }),
-    h('button', { type: 'button', class: 'search-btn', onclick: () => openPalette() }, icon('search', 14), h('span', { class: 'lbl' }, 'Jump to a table or page…'), h('kbd', null, IS_MAC ? '⌘K' : 'Ctrl K')),
-    themeButton());
+    h('button', { type: 'button', class: 'search-btn', onclick: () => openPalette() }, icon('search', 15), h('span', { class: 'lbl' }, 'Search tables, pages…'), h('kbd', null, IS_MAC ? '⌘K' : 'Ctrl K')),
+    $topExtras.health,
+    $topExtras.update,
+    themeButton(),
+    $topExtras.bell,
+    $topExtras.user);
   $main = h('main', { class: 'main' }, topbar, $content);
   $shell = h('div', { class: 'shell', onclick: (e) => { if (e.target === $shell) $shell.classList.remove('nav-open'); } }, $sidebar, $main);
   $app.appendChild($shell);
+  paintUpdatePill();
 }
+
+function paintUserButton() {
+  if (!$topExtras) return;
+  const me = state.me || { user: state.user };
+  const who = me.name && me.name !== me.user ? me.name : me.user;
+  clear($topExtras.user);
+  append($topExtras.user, [h('span', { class: 'avatar' }, initials(who)), h('span', { class: 'who' }, who), icon('chevronDown', 14)]);
+  $topExtras.user.title = me.user || '';
+}
+
+function paintHealth(ok, text) {
+  if (!$topExtras) return;
+  const el = $topExtras.health;
+  clear(el);
+  append(el, [h('span', { class: 'dot ' + (ok === true ? '' : ok === false ? 'danger' : 'idle') }), text]);
+}
+
+function paintUpdatePill() {
+  if (!$topExtras) return;
+  const l = state.about && state.about.latest;
+  const show = l && l.status === 'update';
+  $topExtras.update.style.display = show ? '' : 'none';
+  if (show) {
+    clear($topExtras.update);
+    append($topExtras.update, [icon('upload', 14), 'Update available · v' + l.latest]);
+  }
+}
+
+// small positioned menu under a top-bar button
+function dropdown(anchor, content, { width } = {}) {
+  closeDropdown();
+  const r = anchor.getBoundingClientRect();
+  const el = h('div', { class: 'dropdown', role: 'menu' }, content);
+  if (width) el.style.width = width + 'px';
+  document.body.appendChild(el);
+  const w = el.offsetWidth;
+  el.style.top = (r.bottom + 6) + 'px';
+  el.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w)) + 'px';
+  const off = (e) => { if (!el.contains(e.target) && !anchor.contains(e.target)) closeDropdown(); };
+  const esc = (e) => { if (e.key === 'Escape') closeDropdown(); };
+  setTimeout(() => { document.addEventListener('mousedown', off); document.addEventListener('keydown', esc); }, 0);
+  el._cleanup = () => { document.removeEventListener('mousedown', off); document.removeEventListener('keydown', esc); };
+  window.addEventListener('hashchange', closeDropdown, { once: true });
+  return el;
+}
+function closeDropdown() {
+  document.querySelectorAll('.dropdown').forEach((d) => { d._cleanup && d._cleanup(); d.remove(); });
+}
+
+function openUserMenu(anchor) {
+  if (document.querySelector('.dropdown.user-menu')) return closeDropdown();
+  const me = state.me || { user: state.user };
+  const item = (ic, label, fn) => h('button', { type: 'button', class: 'dd-item', onclick: () => { closeDropdown(); fn(); } }, icon(ic, 15), label);
+  const el = dropdown(anchor, [
+    h('div', { class: 'dd-head' }, h('span', { class: 'avatar' }, initials(me.name || me.user)),
+      h('div', null, h('b', null, me.name || me.user), h('small', null, me.method === 'google' ? 'Google · ' + me.user : me.method === 'api-key' ? 'Admin API key' : 'Password sign-in'))),
+    h('div', { style: { padding: '4px 0' } },
+      item('settings', 'Settings', () => go(link.settings('general'))),
+      item('history', 'Activity log', () => go(link.activity())),
+      item('book', 'API reference', () => window.open('/api/docs', '_blank', 'noopener')),
+      h('div', { class: 'dd-sep' }),
+      item('logout', 'Log out', logout)),
+    h('div', { class: 'dd-foot' }, h('span', { class: 'faint' }, 'Central Postgres ' + versionLabel()), h('span', { class: 'faint mono' }, location.host)),
+  ], { width: 260 });
+  el.classList.add('user-menu');
+}
+
+// ---------- notifications: recent changes by others, failed sign-ins, finished backup jobs
+const CAT_ICON = { auth: 'lock', database: 'db', schema: 'table', data: 'edit', role: 'users', key: 'key', backup: 'archive', sql: 'terminal', connection: 'plug', redis: 'layers', settings: 'settings', other: 'activity' };
+function isNotable(a) {
+  const me = state.me && state.me.user;
+  return !a.ok || a.actor !== me;
+}
+async function pollNotifications() {
+  if (!state.user || !$topExtras) return;
+  try {
+    const seen = store.get('notifSeen', 0);
+    const rows = await apiCall('GET', '/api/activity' + qs({ limit: 50, since: seen || null }));
+    const n = rows.filter(isNotable).length;
+    const b = $topExtras.bell;
+    const old = b.querySelector('.badge-n');
+    if (old) old.remove();
+    if (n) b.appendChild(h('span', { class: 'badge-n' }, n > 9 ? '9+' : String(n)));
+  } catch { /* the bell just stays quiet */ }
+}
+async function openNotifications(anchor) {
+  if (document.querySelector('.dropdown.notifs')) return closeDropdown();
+  const list = h('div', { class: 'notif-list' }, loadingView());
+  const el = dropdown(anchor, [
+    h('div', { class: 'dd-head' }, h('b', { style: { flex: 1 } }, 'Notifications'), h('span', { class: 'faint small' }, 'Changes by others, failures and backup jobs')),
+    list,
+    h('div', { class: 'dd-foot' }, h('a', { href: link.activity(), onclick: closeDropdown }, 'Open activity log'), h('span', { class: 'faint' }, 'Kept ' + ((state.activityFacets && state.activityFacets.retention_days) || 180) + ' days')),
+  ], { width: 400 });
+  el.classList.add('notifs');
+  try {
+    const seen = store.get('notifSeen', 0);
+    const rows = (await GET('/api/activity?limit=60')).filter(isNotable).slice(0, 20);
+    clear(list);
+    if (!rows.length) list.appendChild(h('div', { class: 'loading' }, 'Nothing new. Changes made by others, failed sign-ins and backup jobs show up here.'));
+    for (const a of rows) {
+      list.appendChild(h('div', { class: 'notif' + (a.id > seen ? ' new' : '') },
+        h('span', { class: 'ic' + (a.ok ? '' : ' bad') }, icon(a.ok ? (CAT_ICON[a.category] || 'activity') : 'alert', 14)),
+        h('div', { style: { minWidth: 0 } },
+          h('div', null, h('b', null, a.action), a.target ? [' ', h('span', { class: 'tgt' }, a.target)] : null),
+          a.detail && h('div', { class: 'meta' }, a.detail),
+          h('div', { class: 'meta' }, a.actor + ' · ' + since(a.at) + ' ago' + (a.database ? ' · ' + a.database : '')))));
+    }
+    const top = rows.length ? rows[0].id : 0;
+    const all = await GET('/api/activity?limit=1');
+    store.set('notifSeen', Math.max(top, all.length ? all[0].id : 0, seen));
+    const badge = $topExtras.bell.querySelector('.badge-n');
+    if (badge) badge.remove();
+  } catch (e) {
+    clear(list).appendChild(h('div', { class: 'loading' }, e.message));
+  }
+}
+
+async function pollHealth() {
+  if (!state.user) return;
+  try {
+    const res = await fetch('/healthz', { credentials: 'same-origin' });
+    paintHealth(res.ok, res.ok ? 'Healthy' : 'Database down');
+  } catch { paintHealth(false, 'Offline'); }
+}
+let pollTimer = null;
+function startPolling() {
+  stopPolling();
+  pollHealth(); pollNotifications();
+  pollTimer = setInterval(() => { if (!document.hidden) { pollHealth(); pollNotifications(); } }, 60000);
+}
+function stopPolling() { if (pollTimer) clearInterval(pollTimer); pollTimer = null; }
 
 async function loadDatabases() {
   state.dbs = await GET('/api/databases');
@@ -484,12 +657,12 @@ function renderSidebar() {
   if (!$sidebar) return;
   const sig = JSON.stringify([state.dbs.map(d => [d.name, d.can_connect]), state.db, state.schema,
     state.schemas.map(x => [x.name, x.tables]), state.tables.map(t => [t.name, t.kind, t.row_estimate]),
-    state.serverVersion, state.me && [state.me.user, state.me.name]]);
+    state.serverVersion, state.conn && state.conn.host, instanceName(), versionLabel()]);
   if (sig === sidebarSig && $sidebar.firstChild) return syncSidebarActive();
   sidebarSig = sig;
   const prevScroll = ($sidebar.querySelector('.side-scroll') || {}).scrollTop || 0;
   const r = parseRoute();
-  const navItem = (href, ic, label, pages, attrs = {}) => h('a', Object.assign({ href, 'data-pages': pages || null }, attrs), icon(ic), label);
+  const navItem = (href, ic, label, pages, attrs = {}, tail = null) => h('a', Object.assign({ href, 'data-pages': pages || null }, attrs), icon(ic, 18), label, tail);
   const dbSel = select(state.dbs.filter(d => d.can_connect).map(d => d.name), state.db, {
     class: 'input sm', onchange: (e) => go(link.db(e.target.value)), 'aria-label': 'Database', title: 'Database',
   });
@@ -522,37 +695,38 @@ function renderSidebar() {
   });
   drawList();
 
-  const me = state.me || { user: state.user };
-  const who = me.name && me.name !== me.user ? me.name : me.user;
+  const c = state.conn || {};
+  const server = c.host ? `${c.public_host || c.host}:${c.public_port || c.port}` : location.host;
   clear($sidebar);
   append($sidebar, [
-    h('div', { class: 'brand' }, h('span', { html: LOGO }), h('div', null, 'central-postgres', h('small', null, state.serverVersion ? 'PostgreSQL ' + state.serverVersion : 'Database admin'))),
-    h('div', { class: 'server-chip', title: 'Panel host' }, h('span', { class: 'dot' }), h('span', { class: 'mono' }, location.host)),
+    h('div', { class: 'instance', title: instanceName() },
+      logoMark(17),
+      h('div', { class: 'nm' }, h('b', null, instanceName()),
+        h('small', null, versionLabel() && h('span', { class: 'ver' }, versionLabel()), 'self-hosted'))),
     h('div', { class: 'side-scroll' },
-      h('nav', { class: 'nav' },
-        h('div', { class: 'nav-label' }, 'Workspace'),
-        navItem(link.overview(), 'home', 'Overview', 'overview'),
-        navItem(link.databases(), 'db', 'Databases', 'databases,db,access'),
+      h('nav', { class: 'nav', 'aria-label': 'Primary' },
+        navItem(link.overview(), 'dashboard', 'Overview', 'overview'),
+        navItem(link.databases(), 'db', 'Databases', 'databases,db,access,table'),
         navItem(link.sql(state.db), 'terminal', 'SQL console', 'sql'),
-        h('div', { class: 'nav-label' }, 'Access'),
-        navItem(link.roles(), 'users', 'Roles & permissions', 'roles'),
+        navItem(link.roles(), 'users', 'Roles & access', 'roles'),
         navItem(link.keys(), 'key', 'API keys', 'keys'),
-        h('div', { class: 'nav-label' }, 'Redis'),
+        navItem(link.backups(), 'archive', 'Backups', 'backups'),
+        navItem(link.activity(), 'history', 'Activity log', 'activity'),
+        navItem(link.settings('general'), 'settings', 'Settings', 'settings'),
+        h('div', { class: 'nav-label' }, 'More'),
         navItem(link.redis(), 'layers', 'Redis projects', 'redis,redisProject'),
-        h('div', { class: 'nav-label' }, 'Operations'),
-        navItem(link.backups(), 'archive', 'Backup & restore', 'backups'),
         navItem(link.connect(), 'plug', 'Connection guide', 'connect'),
-        navItem('/api/docs', 'book', 'API reference', null, { target: '_blank', rel: 'noopener' })),
+        navItem('/api/docs', 'book', 'API reference', null, { target: '_blank', rel: 'noopener' }, icon('external', 13))),
       h('div', { class: 'explorer' },
         h('div', { class: 'nav-label' }, 'Explorer', state.db && h('a', { href: link.db(state.db) }, 'Open database')),
         h('div', { class: 'explorer-sel' }, dbSel, schemaSel),
         h('div', { class: 'searchbox' }, icon('search', 13), filter)),
       listEl,
       state.db && h('div', { class: 'side-new' }, btn('New table', () => newTableModal(), { class: 'sm', icon: 'plus' }))),
-    h('div', { class: 'side-foot' },
-      h('div', { class: 'avatar', title: me.user }, initials(who)),
-      h('div', { class: 'who' }, h('b', { title: me.user }, who), h('small', null, me.method === 'google' ? 'Google · ' + me.user : 'Password sign-in')),
-      btn('', logout, { class: 'sm ghost icon', icon: 'logout', title: 'Sign out' })),
+    h('div', { class: 'side-foot', title: 'PostgreSQL server' },
+      h('span', { class: 'dot ' + (state.serverVersion ? '' : 'idle') }),
+      h('span', { class: 'mono' }, server),
+      state.serverVersion && h('span', { class: 'ver', style: { marginLeft: 'auto' } }, 'PG ' + state.serverVersion.split('.')[0])),
   ]);
   syncSidebarActive();
   const sc = $sidebar.querySelector('.side-scroll');
@@ -579,7 +753,8 @@ function setMain(opts) {
   const gTop = oldGrid ? oldGrid.scrollTop : 0;
   const gLeft = oldGrid ? oldGrid.scrollLeft : 0;
   clear($crumbs);
-  append($crumbs, [crumbs.map((c) => [h('a', { href: c[1] }, c[0]), h('span', { class: 'sep' }, '/')]), h('span', { class: 'cur' }, title)]);
+  append($crumbs, [h('a', { href: link.overview() }, instanceName()), h('span', { class: 'sep' }, '/'),
+    crumbs.map((c) => [h('a', { href: c[1], class: c[2] ? 'mono' : null }, c[0]), h('span', { class: 'sep' }, '/')]), h('span', { class: 'cur' + (monoTitle ? ' mono' : '') }, title)]);
   const head = h('div', { class: 'page-head' },
     h('div', { class: 'titles' }, h('h1', { class: monoTitle ? 'mono-title' : null }, title, badges), sub && h('div', { class: 'sub' }, sub)),
     actions && actions.length ? h('div', { class: 'actions' }, actions) : null);
@@ -596,7 +771,7 @@ function setMain(opts) {
     $content.scrollTop = 0;
   }
   $shell.classList.remove('nav-open');
-  document.title = `${title} · central-postgres`;
+  document.title = `${title} · ${instanceName()}`;
   return $content;
 }
 
@@ -635,8 +810,10 @@ async function route() {
     await refreshTables(false);
   }
   if (seq !== renderSeq) return;
+  if (r.page === 'setup') { renderSetup(); return; }
+  if (!$shell) { renderShell(); startPolling(); }
   renderSidebar();
-  const views = { overview: viewOverview, databases: viewDatabases, roles: viewRoles, keys: viewKeys, backups: viewBackups, connect: viewConnect, redis: viewRedis, redisProject: viewRedisProject, access: viewAccess, db: viewDb, sql: viewSql, table: viewTable };
+  const views = { overview: viewOverview, databases: viewDatabases, roles: viewRoles, keys: viewKeys, backups: viewBackups, connect: viewConnect, redis: viewRedis, redisProject: viewRedisProject, access: viewAccess, db: viewDb, sql: viewSql, table: viewTable, activity: viewActivity, settings: viewSettings };
   try {
     await views[r.page](r, seq);
   } catch (e) {
@@ -651,8 +828,10 @@ function openPalette() {
   if (document.querySelector('.overlay.palette')) return;
   const pages = [
     ['Overview', link.overview(), 'home'], ['Databases', link.databases(), 'db'], ['SQL console', link.sql(state.db), 'terminal'],
-    ['Roles & permissions', link.roles(), 'users'], ['API keys', link.keys(), 'key'], ['Backup & restore', link.backups(), 'archive'],
+    ['Roles & access', link.roles(), 'users'], ['API keys', link.keys(), 'key'], ['Backups & restore', link.backups(), 'archive'],
     ['Connection guide', link.connect(), 'plug'], ['Redis projects', link.redis(), 'layers'],
+    ['Activity log', link.activity(), 'history'], ['Settings', link.settings('general'), 'settings'],
+    ['Authentication settings', link.settings('auth'), 'lock'], ['About & updates', link.settings('about'), 'info'],
   ];
   const input = h('input', { placeholder: 'Search tables, databases and pages…', 'aria-label': 'Search', autocomplete: 'off', spellcheck: 'false' });
   const list = h('div', { class: 'palette-list' });
@@ -943,11 +1122,11 @@ function backupModal(db) {
 
 // ============================================================ roles
 async function viewRoles(r, seq) {
-  setMain({ title: 'Roles & permissions', body: null, loading: true });
+  setMain({ title: 'Roles & access', body: null, loading: true });
   const roles = await GET('/api/roles');
   if (seq !== renderSeq) return;
   setMain({
-    title: 'Roles & permissions',
+    title: 'Roles & access',
     sub: 'Postgres login and group roles. Grant read, write or full access per database schema.',
     actions: [btn('Refresh', () => route(), { icon: 'refresh' }), btn('New role', () => newRoleModal(), { class: 'primary', icon: 'plus' })],
     body: [
@@ -1355,7 +1534,7 @@ async function roleAccessDrawer(role) {
 const KIND_LABEL = { bundle: ['Full server', 'accent'], dump: ['Database dump', ''], sql: ['SQL file', ''], unknown: ['Unknown', 'warn'] };
 
 async function viewBackups(r, seq) {
-  setMain({ title: 'Backup & restore', body: null, loading: true });
+  setMain({ title: 'Backups & restore', body: null, loading: true });
   const [st, files] = await Promise.all([GET('/api/backup/status'), GET('/api/backup/files')]);
   if (seq !== renderSeq) return;
   const job = st.job;
@@ -1369,7 +1548,7 @@ async function viewBackups(r, seq) {
     : h('div', null, h('div', { class: 'v', style: { fontSize: '17px' } }, 'off'), h('div', { class: 's' }, 'set AUTO_BACKUP_HOURS in .env'));
 
   setMain({
-    title: 'Backup & restore',
+    title: 'Backups & restore',
     sub: 'Full-server bundles (every database, roles, passwords and API keys) or single-database dumps.',
     actions: [
       btn('Refresh', () => route(), { icon: 'refresh' }),
@@ -1417,7 +1596,7 @@ async function viewBackups(r, seq) {
         h('div', { class: 'section-body', style: { lineHeight: 1.7 } },
           h('ol', { style: { margin: 0, paddingLeft: '20px' } },
             h('li', null, 'Here: ', h('strong', null, 'Create full backup'), ', then download it (', icon('download', 13), ').'),
-            h('li', null, 'On the new server: deploy this panel pointed at an empty Postgres, sign in, open ', h('strong', null, 'Backup & restore'), '.'),
+            h('li', null, 'On the new server: deploy this panel pointed at an empty Postgres, sign in, open ', h('strong', null, 'Backups & restore'), '.'),
             h('li', null, h('strong', null, 'Upload backup'), ' → ', h('strong', null, 'Restore'), '. Roles, passwords, databases, owners, grants, settings and API keys come back as they were.')),
           h('p', { class: 'faint', style: { margin: '8px 0 0', fontSize: '12.5px' } }, 'Full backups contain password hashes and all your data: store and share them like secrets.'))),
     ],
@@ -3359,66 +3538,243 @@ async function viewDdl(r, seq, seg, crumbs) {
 }
 
 // ============================================================ SQL console
-async function viewSql(r) {
+// ============================================================ SQL console
+// The editor (CodeMirror 6 + PostgreSQL autocomplete) is a separate bundle, loaded
+// the first time the console opens. If it can't load, a plain textarea is used.
+let editorLibPromise = null;
+function loadEditorLib() {
+  if (window.CPEditor) return Promise.resolve(window.CPEditor);
+  if (editorLibPromise) return editorLibPromise;
+  const me = document.querySelector('script[src*="/static/app.js"]');
+  const v = me ? (new URL(me.src, location.href).searchParams.get('v') || '') : '';
+  editorLibPromise = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = '/static/vendor/sql-editor.js' + (v ? '?v=' + v : '');
+    s.onload = () => (window.CPEditor ? resolve(window.CPEditor) : reject(new Error('Editor bundle is empty')));
+    s.onerror = () => { editorLibPromise = null; reject(new Error('Could not load the SQL editor')); };
+    document.head.appendChild(s);
+  });
+  return editorLibPromise;
+}
+
+function textareaEditor(parent, opts) {
+  const ta = h('textarea', { class: 'editor', spellcheck: 'false', placeholder: opts.placeholder || '' });
+  ta.value = opts.value || '';
+  parent.appendChild(ta);
+  const ls = { change: [], cursor: [] };
+  const info = () => {
+    const pos = ta.selectionStart;
+    const before = ta.value.slice(0, pos);
+    const line = before.split('\n').length;
+    const stmt = { text: ta.value.trim(), from: 0, to: ta.value.length, end: ta.value.length };
+    return { line, col: pos - before.lastIndexOf('\n'), statements: ta.value.trim() ? 1 : 0, statement: ta.value.trim() ? stmt : null, kind: null, index: 1 };
+  };
+  ta.addEventListener('input', () => ls.change.forEach(f => f(ta.value)));
+  ['keyup', 'click'].forEach(ev => ta.addEventListener(ev, () => ls.cursor.forEach(f => f(info()))));
+  ta.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); opts.onRun && opts.onRun(e.shiftKey ? 'statement' : 'auto'); }
+    if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end'); }
+  });
+  return {
+    getValue: () => ta.value,
+    setValue: (t) => { ta.value = t || ''; },
+    focus: () => ta.focus(),
+    getSelection: () => ({ text: ta.value.substring(ta.selectionStart, ta.selectionEnd), from: ta.selectionStart, to: ta.selectionEnd }),
+    statements: () => (ta.value.trim() ? [info().statement] : []),
+    cursorInfo: info,
+    insert: (t) => { ta.setRangeText(t, ta.selectionStart, ta.selectionEnd, 'end'); ta.focus(); ls.change.forEach(f => f(ta.value)); },
+    select: (a, b) => { ta.focus(); ta.setSelectionRange(a, b); },
+    markError: (p) => { ta.focus(); ta.setSelectionRange(p, Math.min(ta.value.length, p + 1)); },
+    clearErrors: () => {},
+    setCatalog: () => {},
+    format: () => false,
+    onChange: (f) => ls.change.push(f),
+    onCursor: (f) => ls.cursor.push(f),
+    destroy: () => ta.remove(),
+  };
+}
+
+const SQL_SNIPPETS = [
+  ['Largest tables', 'pg_catalog', 'SELECT table_schema, table_name,\n       pg_size_pretty(pg_total_relation_size(format(\'%I.%I\', table_schema, table_name))) AS size\nFROM information_schema.tables\nWHERE table_schema NOT IN (\'pg_catalog\', \'information_schema\')\nORDER BY pg_total_relation_size(format(\'%I.%I\', table_schema, table_name)) DESC\nLIMIT 20;'],
+  ['Running queries', 'pg_stat', 'SELECT pid, usename, state, now() - query_start AS running_for, left(query, 200) AS query\nFROM pg_stat_activity\nWHERE state <> \'idle\' AND pid <> pg_backend_pid()\nORDER BY query_start;'],
+  ['Slowest queries', 'pg_stat_statements', 'SELECT calls, round(mean_exec_time::numeric, 2) AS mean_ms, round(total_exec_time::numeric, 0) AS total_ms, left(query, 200) AS query\nFROM pg_stat_statements\nORDER BY mean_exec_time DESC\nLIMIT 20;'],
+  ['Table health', 'pg_stat', 'SELECT relname, seq_scan, idx_scan, n_live_tup, n_dead_tup, last_autovacuum\nFROM pg_stat_user_tables\nORDER BY n_dead_tup DESC\nLIMIT 20;'],
+  ['Unused indexes', 'pg_stat', 'SELECT schemaname, relname, indexrelname, idx_scan, pg_size_pretty(pg_relation_size(indexrelid)) AS size\nFROM pg_stat_user_indexes\nWHERE idx_scan = 0\nORDER BY pg_relation_size(indexrelid) DESC;'],
+  ['Locks and blockers', 'pg_locks', 'SELECT blocked.pid AS blocked_pid, blocking.pid AS blocking_pid,\n       left(blocked.query, 120) AS blocked_query, left(blocking.query, 120) AS blocking_query\nFROM pg_stat_activity blocked\nJOIN pg_stat_activity blocking ON blocking.pid = ANY(pg_blocking_pids(blocked.pid));'],
+  ['Create view', 'ddl', 'CREATE VIEW my_view AS\nSELECT *\nFROM my_table\nWHERE true;'],
+  ['Transaction', 'tx', 'BEGIN;\n\n-- your changes here\n\nCOMMIT;'],
+];
+
+function renderPlan(rows) {
+  const lines = rows.map(r => String(r[0] ?? ''));
+  const exec = lines.map(l => /Execution Time: ([\d.]+)/.exec(l)).find(Boolean);
+  const plan = lines.map(l => /Planning Time: ([\d.]+)/.exec(l)).find(Boolean);
+  const total = exec ? parseFloat(exec[1]) : null;
+  const shared = lines.map(l => /Buffers: (shared [^\n]+)/.exec(l)).find(Boolean);
+  const box = h('div', { class: 'plan' });
+  for (const l of lines) {
+    const m = /actual time=[\d.]+\.\.([\d.]+) rows=(\d+)/.exec(l);
+    const hot = total && m && parseFloat(m[1]) >= total * 0.5 && !/^\s*$/.test(l) && /->/.test(l);
+    const parts = l.split(/(\(cost=[^)]*\)|\(actual[^)]*\))/);
+    box.appendChild(h('div', { class: hot ? 'hot' : 'node' }, parts.map(p => /^\(cost=/.test(p) ? h('span', { class: 'cost' }, p) : /^\(actual/.test(p) ? h('span', { class: hot ? '' : 'actual' }, p) : p)));
+  }
+  return [
+    (exec || plan) ? h('div', { class: 'plan-sum' },
+      exec && h('div', null, 'Execution time', h('b', null, exec[1] + ' ms')),
+      plan && h('div', null, 'Planning time', h('b', null, plan[1] + ' ms')),
+      shared && h('div', null, 'Buffers', h('b', { class: 'mono', style: { fontSize: '13px' } }, shared[1]))) : null,
+    box,
+  ];
+}
+
+async function viewSql(r, seq) {
   const db = r.db;
-  const editor = h('textarea', { class: 'editor', spellcheck: 'false', placeholder: 'SELECT * FROM my_table LIMIT 10;\n\nCtrl/⌘ + Enter runs the selection (or everything).' });
-  editor.value = store.get('sql:' + db, '');
-  editor.addEventListener('input', () => store.set('sql:' + db, editor.value));
-  editor.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
-    if (e.key === 'Tab' && !e.shiftKey) {
-      e.preventDefault();
-      const s = editor.selectionStart;
-      editor.setRangeText('  ', s, editor.selectionEnd, 'end');
-    }
-  });
-  const limit = select([['100', '100 rows'], ['1000', '1,000 rows'], ['5000', '5,000 rows'], ['50000', '50,000 rows']], String(store.get('sqlLimit', '1000')), { class: 'input sm', style: { width: 'auto' }, onchange: (e) => store.set('sqlLimit', e.target.value) });
-  const fileIn = h('input', { type: 'file', accept: '.sql,text/plain', style: { display: 'none' } });
-  fileIn.addEventListener('change', async () => {
-    const f = fileIn.files[0]; if (!f) return;
-    if (f.size > 5 * 1024 * 1024) { toast('File is larger than 5 MB — use psql for big restores', 'error'); return; }
-    editor.value = await f.text(); store.set('sql:' + db, editor.value); toast(`Loaded ${f.name}`);
-  });
-  const results = h('div', { class: 'results' },
-    h('div', { class: 'loading' }, h('span', { class: 'faint' }, 'Run a query to see results here. ', h('kbd', null, IS_MAC ? '⌘' : 'Ctrl'), ' ', h('kbd', null, '↵'), ' runs the selection or everything.')));
-  const runBtn = btn('Run', () => run(), { class: 'sm primary', icon: 'play', title: (IS_MAC ? '⌘' : 'Ctrl') + ' + Enter' });
+  const key = 'scripts:' + db;
+  let saved = store.get(key, null);
+  if (!saved) {
+    const legacy = store.get('sql:' + db, '');
+    saved = { active: 1, next: 2, tabs: [{ id: 1, name: 'query_1.sql', sql: legacy }] };
+  }
+  const persist = (() => { let t = null; return () => { clearTimeout(t); t = setTimeout(() => store.set(key, saved), 250); }; })();
+  const activeTab = () => saved.tabs.find(t => t.id === saved.active) || saved.tabs[0];
+
+  const host = h('div', { class: 'editor-host' });
+  const tabsEl = h('div', { class: 'script-tabs', role: 'tablist' });
+  const results = h('div', { class: 'results' });
+  const stmtInfo = h('span', { class: 'stmt-info' });
+  const sidePanel = h('aside', { class: 'sql-side' });
+  let editor = null;
+  let catalog = null;
+  let lastResult = null;
+
+  const limit = select([['100', '100 rows'], ['500', '500 rows'], ['1000', '1,000 rows'], ['5000', '5,000 rows'], ['50000', '50,000 rows']], String(store.get('sqlLimit', '1000')), { class: 'input sm', style: { width: 'auto' }, title: 'Row limit for results', onchange: (e) => store.set('sqlLimit', e.target.value) });
   const dbOwner = (state.dbs.find(d => d.name === db) || {}).owner;
-  const runAs = select([['owner', `as ${dbOwner || 'DB owner'} (owner)`], ['admin', `as ${state.user} (panel)`]], store.get('sqlRunAs:' + db, 'owner'), {
+  const runAs = select([['owner', `as ${dbOwner || 'DB owner'} (owner)`], ['admin', `as panel login`]], store.get('sqlRunAs:' + db, 'owner'), {
     class: 'input sm', style: { width: 'auto' }, title: 'Objects you create belong to the role the SQL runs as. Run as the database owner so the app (and its migrations) own them.',
     onchange: (e) => store.set('sqlRunAs:' + db, e.target.value),
   });
+  const fileIn = h('input', { type: 'file', accept: '.sql,text/plain', style: { display: 'none' } });
+  fileIn.addEventListener('change', async () => {
+    const f = fileIn.files[0]; if (!f) return;
+    if (f.size > 5 * 1024 * 1024) { toast('File is larger than 5 MB. Use psql for big restores.', 'error'); return; }
+    const text = await f.text();
+    newTab(f.name, text);
+    toast(`Loaded ${f.name}`);
+    fileIn.value = '';
+  });
+  const mod = IS_MAC ? '⌘' : 'Ctrl';
+  const runBtn = btn('Run', () => run('auto'), { class: 'sm primary', icon: 'play', title: `${mod} + Enter: runs the selection, or everything` });
+  const runStmtBtn = btn('Run statement', () => run('statement'), { class: 'sm', title: `${mod} + Shift + Enter: runs the statement at the cursor` });
 
-  async function run(prefix = '') {
-    const sel = editor.value.substring(editor.selectionStart, editor.selectionEnd);
-    let sql = (sel.trim() ? sel : editor.value).trim();
-    if (!sql) return;
-    if (prefix) sql = prefix + sql.replace(/;\s*$/, '');
-    runBtn.disabled = true;
-    clear(results).appendChild(loadingView());
-    const hist = store.get('history', []);
-    store.set('history', [{ db, sql, at: Date.now() }, ...hist.filter(x => x.sql !== sql)].slice(0, 50));
-    try {
-      const res = await POST(`/api/db/${enc(db)}/sql`, { sql, limit: Number(limit.value), run_as: runAs.value });
-      showResult(res);
-      if (/\b(create|drop|alter)\b/i.test(sql)) { refreshTables(); }
-    } catch (e) {
-      clear(results).appendChild(h('div', { class: 'error-box' }, e instanceof ApiError ? e.full + (e.body.pg_position ? `\nAt character ${e.body.pg_position}` : '') : String(e)));
-      if (runAs.value === 'owner' && /permission denied|must be owner/i.test(String(e.message || e))) {
-        results.appendChild(h('div', { class: 'callout', style: { margin: '0 20px' } }, `This ran as ${dbOwner}. Some objects here aren't owned by it — fix that on `,
-          h('a', { href: link.access(db) }, 'Access & ownership'), ', or switch "Run as" to the panel.'));
-      }
-      if (e.body && e.body.pg_position && !sel.trim()) {
-        const p = Number(e.body.pg_position) - 1;
-        editor.focus(); editor.setSelectionRange(p, Math.min(editor.value.length, p + 1));
-      }
-    } finally { runBtn.disabled = false; }
+  // ---------- tabs
+  function drawTabs() {
+    clear(tabsEl);
+    for (const t of saved.tabs) {
+      const el = h('button', { type: 'button', role: 'tab', class: 'script-tab' + (t.id === saved.active ? ' active' : ''), title: 'Double-click to rename',
+        onclick: () => switchTab(t.id), ondblclick: () => renameTab(t) },
+        icon('file', 13), t.name,
+        h('span', { class: 'x', title: 'Close', onclick: (e) => { e.stopPropagation(); closeTab(t.id); } }, icon('x', 12)));
+      tabsEl.appendChild(el);
+    }
+    tabsEl.appendChild(h('button', { type: 'button', class: 'add', title: 'New script', onclick: () => newTab() }, icon('plus', 15)));
+  }
+  function switchTab(id) {
+    if (id === saved.active) return;
+    activeTab().sql = editor.getValue();
+    saved.active = id; persist(); drawTabs();
+    editor.setValue(activeTab().sql); editor.clearErrors(); editor.focus();
+  }
+  function newTab(name, sql = '') {
+    if (editor) activeTab().sql = editor.getValue();
+    const id = saved.next++;
+    saved.tabs.push({ id, name: name || `query_${id}.sql`, sql });
+    saved.active = id; persist(); drawTabs();
+    if (editor) { editor.setValue(sql); editor.focus(); }
+  }
+  async function closeTab(id) {
+    const t = saved.tabs.find(x => x.id === id);
+    const text = t.id === saved.active && editor ? editor.getValue() : t.sql;
+    if (text.trim() && saved.tabs.length > 0 && !await confirmDanger({ title: `Close ${t.name}?`, message: 'Its SQL is not kept anywhere else.', confirmLabel: 'Close' })) return;
+    saved.tabs = saved.tabs.filter(x => x.id !== id);
+    if (!saved.tabs.length) saved.tabs.push({ id: saved.next, name: `query_${saved.next++}.sql`, sql: '' });
+    if (saved.active === id) { saved.active = saved.tabs[saved.tabs.length - 1].id; editor.setValue(activeTab().sql); }
+    persist(); drawTabs();
+  }
+  async function renameTab(t) {
+    const input = h('input', { class: 'input mono', value: t.name });
+    const ok = await modal({ title: 'Rename script', body: field('Name', input), actions: [{ label: 'Cancel' }, { label: 'Rename', primary: true, onClick: () => !!input.value.trim() }] });
+    if (ok) { t.name = input.value.trim(); persist(); drawTabs(); }
   }
 
-  function showResult(res) {
+  // ---------- statement info under the editor
+  function paintInfo(i) {
+    clear(stmtInfo);
+    if (!i) return;
+    const unsafe = i.statement && window.CPEditor && window.CPEditor.unsafeWrite(i.statement.text);
+    append(stmtInfo, [
+      h('span', null, `Ln ${i.line}, Col ${i.col}`),
+      i.statements > 1 && h('span', null, `Statement ${i.index} of ${i.statements}`),
+      i.kind && h('span', { class: 'kind ' + (unsafe ? 'unsafe' : i.kind.category), title: unsafe || i.kind.category }, i.kind.verb + (unsafe ? ' · no WHERE' : '')),
+    ]);
+  }
+
+  // ---------- running
+  async function run(mode, prefix = '') {
+    if (!editor) return;
+    const sel = editor.getSelection();
+    let text; let base = 0;
+    if (mode === 'statement' && !sel.text.trim()) {
+      const info = editor.cursorInfo();
+      if (!info.statement) return;
+      text = info.statement.text; base = info.statement.from;
+    } else if (sel.text.trim()) { text = sel.text; base = sel.from; } else { text = editor.getValue(); base = 0; }
+    const lead = text.length - text.trimStart().length;
+    let sql = text.trim(); base += lead;
+    if (!sql) return;
+    if (window.CPEditor && !prefix.startsWith('EXPLAIN (ANALYZE') && !prefix.startsWith('EXPLAIN ')) {
+      const warns = window.CPEditor.splitStatements(sql).map(s => window.CPEditor.unsafeWrite(s.text)).filter(Boolean);
+      if (warns.length && !await confirmDanger({ title: 'Change every row?', message: warns[0] + ' Add a WHERE clause, or run it anyway.', confirmLabel: 'Run anyway' })) return;
+    }
+    let offset = base;
+    if (prefix) { sql = prefix + sql.replace(/;\s*$/, ''); offset = base - prefix.length; }
+    runBtn.disabled = true; runStmtBtn.disabled = true;
+    editor.clearErrors();
+    clear(results).appendChild(loadingView());
+    const started = Date.now();
+    const hist = store.get('history', []);
+    try {
+      const res = await POST(`/api/db/${enc(db)}/sql`, { sql, limit: Number(limit.value), run_as: runAs.value });
+      store.set('history', [{ db, sql, at: started, ms: res.duration_ms, ok: true, rows: res.row_count }, ...hist.filter(x => x.sql !== sql)].slice(0, 100));
+      lastResult = { res, plan: !!prefix && /^EXPLAIN/i.test(prefix) || /^\s*EXPLAIN\b/i.test(sql) };
+      showResult(lastResult);
+      if (/\b(create|drop|alter|comment)\b/i.test(sql)) { refreshTables(); loadCatalog(true); }
+    } catch (e) {
+      store.set('history', [{ db, sql, at: started, ok: false, error: e.message }, ...hist.filter(x => x.sql !== sql)].slice(0, 100));
+      clear(results).appendChild(h('div', { class: 'result-body' },
+        h('div', { class: 'error-box' }, e instanceof ApiError ? e.full + (e.body.pg_position ? `\nAt character ${e.body.pg_position}` : '') : String(e))));
+      if (e.body && e.body.pg_position) {
+        const p = offset + Number(e.body.pg_position) - 1;
+        if (p >= 0) editor.markError(p, e.message);
+      }
+      if (runAs.value === 'owner' && /permission denied|must be owner/i.test(String(e.message || e))) {
+        results.firstChild.appendChild(h('div', { class: 'callout', style: { margin: '0 24px' } }, `This ran as ${dbOwner}. Some objects here aren't owned by it. Fix that on `,
+          h('a', { href: link.access(db) }, 'Access & ownership'), ', or switch "Run as" to the panel login.'));
+      }
+    } finally {
+      runBtn.disabled = false; runStmtBtn.disabled = false;
+      if (sideTab === 'history') drawSide();
+    }
+  }
+
+  function showResult({ res, plan }, view) {
     clear(results);
+    const isPlan = plan && res.kind === 'rows' && res.columns.length === 1 && /QUERY PLAN/i.test(res.columns[0].name);
+    const current = view || (isPlan ? 'plan' : 'rows');
     if (res.kind !== 'rows') {
-      results.appendChild(h('div', { class: 'result-meta' }, h('span', { class: 'ok' }, '✓ ' + (res.status || 'OK')), h('span', null, `${res.duration_ms} ms`),
-        res.ran_as && h('span', { class: 'badge' }, 'as ' + res.ran_as)));
+      append(results, [h('div', { class: 'result-tabs' }, h('button', { class: 'rt active' }, 'Messages')),
+        h('div', { class: 'result-meta' }, h('span', { class: 'ok' }, '✓ ' + (res.status || 'OK')), h('span', null, `${res.duration_ms} ms`),
+          res.kind === 'script' && h('span', { class: 'muted' }, 'Script ran as one batch; only the last status is shown.'),
+          res.ran_as && h('span', { class: 'badge' }, 'as ' + res.ran_as))]);
       return;
     }
     const exportCsv = () => {
@@ -3429,11 +3785,19 @@ async function viewSql(r) {
       const a = h('a', { href: url, download: `query-${db}.csv` }); document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
-    results.appendChild(h('div', { class: 'result-meta' },
+    const tabsBar = h('div', { class: 'result-tabs' },
+      h('button', { class: 'rt' + (current === 'rows' ? ' active' : ''), onclick: () => showResult(lastResult, 'rows') }, `Results (${fmtNum(res.row_count)})`),
+      isPlan && h('button', { class: 'rt' + (current === 'plan' ? ' active' : ''), onclick: () => showResult(lastResult, 'plan') }, 'Plan'),
+      h('span', { class: 'grow' }),
+      res.rows.length ? btn('Export CSV', exportCsv, { class: 'sm ghost', icon: 'download' }) : null);
+    const meta = h('div', { class: 'result-meta' },
       h('span', { class: 'ok' }, `✓ ${fmtNum(res.row_count)} row${res.row_count === 1 ? '' : 's'}`),
       res.truncated && h('span', { class: 'badge warn' }, `limited to ${fmtNum(res.row_count)}`),
-      h('span', null, `${res.duration_ms} ms`), res.ran_as && h('span', { class: 'badge' }, 'as ' + res.ran_as), h('span', { class: 'grow' }),
-      res.rows.length ? btn('Export CSV', exportCsv, { class: 'sm', icon: 'download' }) : null));
+      h('span', null, `${res.duration_ms} ms`), res.ran_as && h('span', { class: 'badge' }, 'as ' + res.ran_as));
+    if (current === 'plan') {
+      append(results, [tabsBar, meta, h('div', { class: 'result-body' }, renderPlan(res.rows))]);
+      return;
+    }
     const table = h('table', { class: 'grid' },
       h('thead', null, h('tr', null, h('th', null, h('div', { class: 'h' }, h('span', { class: 'n' }, '#'), h('span', { class: 't' }, ' '))),
         res.columns.map(c => h('th', null, h('div', { class: 'h', style: { cursor: 'default' } }, h('span', { class: 'n' }, c.name), h('span', { class: 't' }, c.type)))))),
@@ -3442,53 +3806,454 @@ async function viewSql(r) {
         const s = typeof v === 'object' ? JSON.stringify(v) : String(v);
         return h('td', { class: typeof v === 'number' ? 'numv' : typeof v === 'boolean' ? (v ? 'bool-t' : 'bool-f') : '', title: s.length > 40 ? s.slice(0, 2000) : null }, s.length > 300 ? s.slice(0, 300) + '…' : s);
       })))));
-    results.appendChild(h('div', { class: 'grid-wrap' }, res.rows.length ? table : h('div', { class: 'loading' }, 'Query returned no rows.')));
+    append(results, [tabsBar, meta, h('div', { class: 'result-body' }, h('div', { class: 'grid-wrap' }, res.rows.length ? table : h('div', { class: 'loading' }, 'Query returned no rows.')))]);
   }
 
-  const showHistory = () => {
-    const hist = store.get('history', []);
-    const box = h('div', { class: 'history' }, hist.length ? hist.map(x => h('button', {
-      title: x.sql, onclick: () => { editor.value = x.sql; store.set('sql:' + db, x.sql); document.querySelector('.overlay .btn.ghost').click(); editor.focus(); },
-    }, h('span', { class: 'faint' }, `[${x.db}] `), x.sql.replace(/\s+/g, ' '))) : h('div', { class: 'empty' }, 'No history yet'));
-    modal({ title: 'Query history', size: 'mid', body: box, actions: [{ label: 'Clear history', left: true, onClick: () => { store.set('history', []); } }, { label: 'Close' }] });
+  // ---------- side panel: schema tree, snippets, history
+  let sideTab = store.get('sqlSide', 'schema');
+  let sideFilter = '';
+  const sideBody = h('div', { class: 'side-body' });
+  const sideTabs = h('div', { class: 'side-tabs' });
+  function drawSideTabs() {
+    clear(sideTabs);
+    for (const [k, label] of [['schema', 'Schema'], ['snippets', 'Snippets'], ['history', 'History']]) {
+      sideTabs.appendChild(h('button', { type: 'button', class: k === sideTab ? 'active' : '', onclick: () => { sideTab = k; store.set('sqlSide', k); drawSideTabs(); drawSide(); } }, label));
+    }
+  }
+  const qident = (n) => (/^[a-z_][a-z0-9_$]*$/.test(n) ? n : '"' + n.replace(/"/g, '""') + '"');
+  function drawSide() {
+    clear(sideBody);
+    if (sideTab === 'schema') {
+      const search = h('input', { class: 'input sm', placeholder: 'Filter tables and columns', value: sideFilter, oninput: (e) => { sideFilter = e.target.value; paintTree(); } });
+      const tree = h('div', { class: 'tree' });
+      append(sideBody, [h('div', { class: 'side-search row', style: { gap: '6px', flexWrap: 'nowrap' } }, h('div', { class: 'searchbox grow' }, icon('search', 13), search),
+        btn('', () => loadCatalog(true), { class: 'sm ghost icon', icon: 'refresh', title: 'Reload schema' })), tree]);
+      const paintTree = () => {
+        clear(tree);
+        if (!catalog) { tree.appendChild(loadingView()); return; }
+        const f = sideFilter.trim().toLowerCase();
+        const open = state.sqlTreeOpen || (state.sqlTreeOpen = new Set([catalog.default_schema]));
+        for (const s of catalog.schemas) {
+          const tables = s.tables.filter(t => !f || t.name.toLowerCase().includes(f) || t.columns.some(c => c.name.toLowerCase().includes(f)));
+          if (f && !tables.length) continue;
+          const sk = 's:' + s.name;
+          const isOpen = f ? true : open.has(s.name) || open.has(sk);
+          const sn = h('div', { class: 'node' + (isOpen ? ' open' : ''), title: s.name, onclick: () => { if (open.has(sk) || open.has(s.name)) { open.delete(sk); open.delete(s.name); } else open.add(sk); paintTree(); } },
+            h('span', { class: 'tw' }, icon('chevron', 11)), icon('folder', 14), h('span', { class: 'nm' }, s.name), h('span', { class: 'ty' }, String(s.tables.length)));
+          const kids = h('div', { class: 'kids' });
+          if (isOpen) {
+            for (const t of tables) {
+              const tk = 't:' + s.name + '.' + t.name;
+              const tOpen = open.has(tk) || (f && t.columns.some(c => c.name.toLowerCase().includes(f)) && !t.name.toLowerCase().includes(f));
+              const qn = (s.name === catalog.default_schema ? '' : qident(s.name) + '.') + qident(t.name);
+              const tn = h('div', { class: 'node l1' + (tOpen ? ' open' : ''), title: `${s.name}.${t.name} · click to expand, double-click to insert` },
+                h('span', { class: 'tw', onclick: (e) => { e.stopPropagation(); open.has(tk) ? open.delete(tk) : open.add(tk); paintTree(); } }, icon('chevron', 11)),
+                icon(t.kind === 'v' || t.kind === 'm' ? 'view' : 'table', 13), h('span', { class: 'nm' }, t.name),
+                h('span', { class: 'ty' }, h('button', { type: 'button', class: 'btn ghost sm icon', style: { width: '22px', height: '22px' }, title: 'Select 100 rows', onclick: (e) => {
+                  e.stopPropagation(); newTab(t.name + '.sql', `SELECT *\nFROM ${qn}\nLIMIT 100;`); run('auto');
+                } }, icon('play', 11))));
+              tn.addEventListener('click', () => { open.has(tk) ? open.delete(tk) : open.add(tk); paintTree(); });
+              tn.addEventListener('dblclick', (e) => { e.preventDefault(); editor.insert(qn); });
+              const ck = h('div', { class: 'kids' }, t.columns.map(c => h('div', { class: 'node l2', title: `${c.name} ${c.type} · double-click to insert`, ondblclick: () => editor.insert(qident(c.name)) },
+                h('span', { class: 'tw' }), icon(c.pk ? 'key' : 'dot', 12), h('span', { class: 'nm' }, c.name), c.pk && h('span', { class: 'pk' }, 'PK'), h('span', { class: 'ty' }, c.type))));
+              append(kids, [tn, ck]);
+            }
+          }
+          append(tree, [sn, kids]);
+        }
+        if (!tree.firstChild) tree.appendChild(h('div', { class: 'side-list' }, h('div', { class: 'empty' }, f ? 'No match' : 'No tables')));
+        if (catalog.truncated) tree.appendChild(h('div', { class: 'faint small', style: { padding: '8px 12px' } }, 'Very large schema: some columns are left out of autocomplete.'));
+      };
+      paintTree();
+      setTimeout(() => { if (sideFilter) search.focus(); }, 0);
+    } else if (sideTab === 'snippets') {
+      const mine = store.get('snippets', []);
+      const list = h('div', { class: 'side-list' });
+      const item = (name, tag, sql, onDelete) => h('button', { type: 'button', class: 'it', title: sql, onclick: () => editor.insert(sql) },
+        h('b', null, name, h('span', { class: 'badge' }, tag), onDelete && h('span', { class: 'btn ghost sm icon', style: { width: '20px', height: '20px' }, title: 'Delete snippet', onclick: (e) => { e.stopPropagation(); onDelete(); } }, icon('trash', 12))),
+        h('span', { class: 'q' }, sql.replace(/\s+/g, ' ')));
+      if (mine.length) list.appendChild(h('div', { class: 'nav-label', style: { padding: '10px 14px 4px' } }, 'Saved'));
+      mine.forEach((s, i) => list.appendChild(item(s.name, s.db || 'saved', s.sql, () => { mine.splice(i, 1); store.set('snippets', mine); drawSide(); })));
+      list.appendChild(h('div', { class: 'nav-label', style: { padding: '10px 14px 4px' } }, 'Built in'));
+      SQL_SNIPPETS.forEach(([n, tag, sql]) => list.appendChild(item(n, tag, sql)));
+      append(sideBody, [list]);
+    } else {
+      const hist = store.get('history', []).filter(x => x.db === db);
+      const list = h('div', { class: 'side-list' });
+      if (!hist.length) list.appendChild(h('div', { class: 'empty' }, 'Queries you run here show up in this list.'));
+      for (const x of hist) {
+        list.appendChild(h('button', { type: 'button', class: 'it', title: x.sql, onclick: () => { newTab('history.sql', x.sql); } },
+          h('span', { class: 'q' }, x.sql.replace(/\s+/g, ' ')),
+          h('span', { class: 'meta' }, x.ok ? h('span', null, (x.ms != null ? x.ms + ' ms' : '')) : h('span', { class: 'bad' }, 'ERROR'), h('span', null, since(new Date(x.at).toISOString()) + ' ago'), x.rows != null && h('span', null, fmtNum(x.rows) + ' rows'))));
+      }
+      if (hist.length) list.appendChild(h('div', { style: { padding: '10px 14px' } }, btn('Clear history', () => { store.set('history', store.get('history', []).filter(x => x.db !== db)); drawSide(); }, { class: 'sm ghost' })));
+      append(sideBody, [list]);
+    }
+  }
+  async function loadCatalog(force = false) {
+    state.sqlCatalogs = state.sqlCatalogs || {};
+    if (!force && state.sqlCatalogs[db]) catalog = state.sqlCatalogs[db];
+    else {
+      try { catalog = state.sqlCatalogs[db] = await GET(`/api/db/${enc(db)}/sql/catalog`); } catch (e) { toastErr(e, 'Could not load the schema for autocomplete'); catalog = { schemas: [], default_schema: 'public' }; }
+    }
+    if (editor) editor.setCatalog(catalog);
+    if (sideTab === 'schema') drawSide();
+  }
+
+  async function saveSnippet() {
+    const sel = editor.getSelection();
+    const sql = (sel.text.trim() ? sel.text : editor.getValue()).trim();
+    if (!sql) return toast('Nothing to save', 'error');
+    const name = h('input', { class: 'input', placeholder: 'e.g. Recent paid orders' });
+    const ok = await modal({ title: 'Save snippet', body: [field('Name', name), h('pre', { class: 'code', style: { maxHeight: '200px' } }, sql)], actions: [{ label: 'Cancel' }, { label: 'Save', primary: true, onClick: () => !!name.value.trim() }] });
+    if (!ok) return;
+    store.set('snippets', [{ name: name.value.trim(), sql, db }, ...store.get('snippets', [])].slice(0, 100));
+    sideTab = 'snippets'; store.set('sqlSide', 'snippets'); drawSideTabs(); drawSide();
+    toast('Snippet saved');
+  }
+  const downloadSql = () => {
+    const t = activeTab();
+    const url = URL.createObjectURL(new Blob([editor.getValue()], { type: 'text/plain' }));
+    const a = h('a', { href: url, download: t.name.endsWith('.sql') ? t.name : t.name + '.sql' }); document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
-  const snippets = select([['', 'Snippets…'],
-    ['SELECT table_name, pg_size_pretty(pg_total_relation_size(quote_ident(table_schema)||\'.\'||quote_ident(table_name))) AS size\nFROM information_schema.tables\nWHERE table_schema = \'public\'\nORDER BY pg_total_relation_size(quote_ident(table_schema)||\'.\'||quote_ident(table_name)) DESC;', 'Largest tables'],
-    ['SELECT pid, usename, state, now() - query_start AS running_for, left(query, 200) AS query\nFROM pg_stat_activity\nWHERE state <> \'idle\' AND pid <> pg_backend_pid()\nORDER BY query_start;', 'Running queries'],
-    ['SELECT relname, seq_scan, idx_scan, n_live_tup, n_dead_tup, last_autovacuum\nFROM pg_stat_user_tables\nORDER BY n_dead_tup DESC\nLIMIT 20;', 'Table health'],
-    ['SELECT schemaname, relname, indexrelname, idx_scan, pg_size_pretty(pg_relation_size(indexrelid)) AS size\nFROM pg_stat_user_indexes\nWHERE idx_scan = 0\nORDER BY pg_relation_size(indexrelid) DESC;', 'Unused indexes'],
-    ['CREATE VIEW my_view AS\nSELECT *\nFROM my_table\nWHERE true;', 'Create view'],
-    ['BEGIN;\n\n-- your changes here\n\nCOMMIT;', 'Transaction'],
-  ], '', {
-    class: 'input sm', style: { width: 'auto' }, onchange: (e) => { if (e.target.value) { editor.value = e.target.value; store.set('sql:' + db, editor.value); e.target.value = ''; editor.focus(); } },
+  // resizable editor height
+  const resize = h('div', { class: 'resize', title: 'Drag to resize' });
+  const mainCol = h('div', { class: 'sql-main' });
+  mainCol.style.setProperty('--editor-h', store.get('sqlEditorH', 280) + 'px');
+  resize.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    const startY = e.clientY; const startH = host.getBoundingClientRect().height;
+    const move = (ev) => { const nh = Math.max(120, Math.min(window.innerHeight - 260, startH + ev.clientY - startY)); mainCol.style.setProperty('--editor-h', nh + 'px'); };
+    const up = () => { document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); store.set('sqlEditorH', Math.round(host.getBoundingClientRect().height)); };
+    document.addEventListener('mousemove', move); document.addEventListener('mouseup', up);
   });
+
+  const conn = state.conn;
+  append(mainCol, [tabsEl, host,
+    h('div', { class: 'editor-bar' }, resize,
+      runBtn, runStmtBtn,
+      btn('Explain', () => run('auto', 'EXPLAIN '), { class: 'sm ghost', title: 'Shows the plan without running the query' }),
+      btn('Explain analyze', () => run('auto', 'EXPLAIN (ANALYZE, BUFFERS) '), { class: 'sm ghost', title: 'Runs the query with EXPLAIN ANALYZE (it really executes)' }),
+      btn('Format', () => { if (!editor.format()) toast('Nothing to format, or the editor is in plain mode', 'error'); }, { class: 'sm ghost', title: (IS_MAC ? '⌘' : 'Ctrl') + ' + Shift + F' }),
+      h('span', { class: 'vsep' }), limit, runAs,
+      h('span', { class: 'grow' }), stmtInfo)
+    , results]);
+  append(sidePanel, [sideTabs, sideBody]);
+  clear(results).appendChild(h('div', { class: 'loading' }, h('span', { class: 'faint' }, h('kbd', null, mod), ' ', h('kbd', null, '↵'), ' runs the selection or everything · ', h('kbd', null, mod), ' ', h('kbd', null, '⇧'), ' ', h('kbd', null, '↵'), ' runs the statement at the cursor · ', h('kbd', null, 'Ctrl'), ' ', h('kbd', null, 'Space'), ' suggests')));
 
   setMain({
     title: 'SQL console',
     crumbs: [[db, link.db(db)]],
     flush: true,
+    sub: h('span', null, 'Connected to ', h('span', { class: 'mono' }, db), state.serverVersion ? ' · PostgreSQL ' + state.serverVersion : '', conn && conn.host ? ' on ' + conn.host : ''),
     actions: [
-      h('span', { class: 'faint small' }, 'Database'),
-      select(state.dbs.filter(d => d.can_connect).map(d => d.name), db, { class: 'input sm mono', style: { width: 'auto' }, onchange: (e) => go(link.sql(e.target.value)), 'aria-label': 'Database' }),
+      select(state.dbs.filter(d => d.can_connect).map(d => d.name), db, { class: 'input sm mono', style: { width: 'auto' }, onchange: (e) => go(link.sql(e.target.value)), 'aria-label': 'Database', title: 'Database' }),
+      btn('Open .sql', () => fileIn.click(), { class: 'sm', icon: 'upload' }), fileIn,
+      btn('Download', () => downloadSql(), { class: 'sm', icon: 'download', title: 'Download this script as .sql' }),
+      btn('Save snippet', () => saveSnippet(), { class: 'sm', icon: 'bookmark' }),
     ],
-    body: h('div', { class: 'sql-layout' },
-      h('div', { class: 'editor-wrap' }, editor,
-        h('div', { class: 'editor-bar' },
-          runBtn,
-          btn('Explain analyze', () => run('EXPLAIN (ANALYZE, BUFFERS) '), { class: 'sm', title: 'Runs the query with EXPLAIN ANALYZE — it really executes!' }),
-          h('span', { class: 'vsep' }),
-          limit, runAs, snippets,
-          h('span', { class: 'grow' }),
-          btn('History', showHistory, { class: 'sm ghost', icon: 'history' }),
-          btn('Open .sql', () => fileIn.click(), { class: 'sm ghost', icon: 'file' }), fileIn,
-          btn('Clear', () => { editor.value = ''; store.set('sql:' + db, ''); editor.focus(); }, { class: 'sm ghost', icon: 'x' }))),
-      results),
+    body: h('div', { class: 'sql-layout' }, mainCol, sidePanel),
   });
+  drawTabs(); drawSideTabs(); drawSide();
+
+  const opts = {
+    value: activeTab().sql,
+    placeholder: 'SELECT * FROM my_table LIMIT 10;',
+    onRun: (mode) => run(mode),
+    onFormatError: (e) => toast('Could not format: ' + e.message, 'error'),
+  };
+  try {
+    const lib = await loadEditorLib();
+    if (seq !== renderSeq) return;
+    editor = lib.create(host, opts);
+  } catch (e) {
+    if (seq !== renderSeq) return;
+    toast('The SQL editor bundle did not load, so autocomplete is off. ' + e.message, 'error');
+    editor = textareaEditor(host, opts);
+  }
+  editor.onChange((text) => { activeTab().sql = text; persist(); });
+  editor.onCursor(paintInfo);
+  paintInfo(editor.cursorInfo());
   editor.focus();
+  loadCatalog(false);
+}
+
+// ============================================================ first-run setup
+async function renderSetup() {
+  $shell = null;
+  clear($app);
+  const inst = state.instance || {};
+  const s = inst.settings || {};
+  const name = h('input', { class: 'input', value: s.name || '', placeholder: 'e.g. Prod DB Panel', maxlength: 60 });
+  const url = h('input', { class: 'input mono', value: s.panel_url || location.origin, placeholder: 'https://pg.example.com' });
+  const theme = select([['auto', 'Follow the system'], ['light', 'Light'], ['dark', 'Dark']], s.default_theme || 'auto');
+  const STEPS = ['Name this instance', 'Check the database', 'Review sign-in', 'Done'];
+  let step = 0;
+  let checks = null;
+  const body = h('div', { class: 'setup-body' });
+  const foot = h('div', { class: 'setup-foot' });
+  const stepper = h('div', { class: 'stepper' });
+  const ci = (level) => h('span', { class: 'ci ' + level }, icon(level === 'ok' ? 'check' : level === 'bad' ? 'x' : 'alert', 13));
+  const row = (level, title, sub, val) => h('div', null, ci(level), h('div', { class: 'tx' }, title, sub && h('small', null, sub)), val != null && h('span', { class: 'val', title: String(val) }, val));
+
+  async function loadChecks() {
+    const [conn, ov, bk, auth] = await Promise.allSettled([GET('/api/connection-info'), GET('/api/overview'), GET('/api/backup/status'), GET('/api/instance/auth')]);
+    checks = { conn: conn.value, connErr: conn.reason, ov: ov.value, bk: bk.value, auth: auth.value };
+  }
+
+  async function draw() {
+    clear(stepper);
+    STEPS.forEach((t, i) => stepper.appendChild(h('div', { class: 'st' + (i < step ? ' done' : i === step ? ' on' : '') }, h('i'), t)));
+    clear(body); clear(foot);
+    const back = step > 0 && step < 3 ? btn('Back', () => { step--; draw(); }) : null;
+    const skip = step < 3 ? h('button', { type: 'button', class: 'btn ghost', onclick: () => finish(true) }, 'Skip setup') : null;
+    if (step === 0) {
+      append(body, [h('h2', null, 'Name this instance'), h('p', { class: 'lead' }, 'Shown in the sidebar, on the log-in page and in the browser tab. You can change it later in Settings.'),
+        field('Instance name', name), field('Panel URL', url, 'the address people open this panel at'), field('Default theme', theme, 'for people who haven\'t picked one')]);
+      append(foot, [skip, h('span', { class: 'grow' }), btn('Continue', async () => {
+        try {
+          await PATCH('/api/instance', { name: name.value, panel_url: url.value, default_theme: theme.value });
+          step = 1; draw();
+        } catch (e) { toastErr(e); }
+      }, { class: 'primary' })]);
+      setTimeout(() => name.focus(), 20);
+    } else if (step === 1) {
+      append(body, [h('h2', null, 'Check the database connection'), h('p', { class: 'lead' }, 'The panel connects with DATABASE_URL from your .env file.'), loadingView()]);
+      append(foot, [back, skip, h('span', { class: 'grow' }), btn('Continue', () => { step = 2; draw(); }, { class: 'primary' })]);
+      if (!checks) await loadChecks();
+      const c = checks.conn; const ov = checks.ov; const bk = checks.bk;
+      const list = h('div', { class: 'checklist' },
+        c ? row('ok', 'Connected to PostgreSQL ' + c.server_version, `${c.user}@${c.host}:${c.port}/${c.database}`, null)
+          : row('bad', 'Cannot reach the database', checks.connErr ? checks.connErr.message : 'Check DATABASE_URL in .env and restart the container.'),
+        ov && row(ov.server.is_superuser ? 'ok' : 'warn', ov.server.is_superuser ? 'The panel\'s login is a superuser' : 'The panel\'s login is not a superuser',
+          ov.server.is_superuser ? 'Full backups include role passwords.' : 'Managed Postgres (e.g. Render): backups won\'t include role passwords.', ov.server.current_user),
+        ov && row(ov.server.can_create_db ? 'ok' : 'warn', 'Can create databases', ov.server.can_create_db ? null : 'CREATEDB is missing; "New database" will fail.', ov.server.can_create_db ? 'yes' : 'no'),
+        ov && row(ov.server.can_create_role ? 'ok' : 'warn', 'Can create roles', ov.server.can_create_role ? null : 'CREATEROLE is missing; roles and API keys need it.', ov.server.can_create_role ? 'yes' : 'no'),
+        bk && row(bk.tools && bk.tools.ok ? 'ok' : 'warn', 'Backup tools (pg_dump, pg_restore, psql)', bk.tools && bk.tools.ok ? null : (bk.tools && bk.tools.message) || 'Rebuild the image with PG_MAJOR set to your server\'s version.', bk.tools && bk.tools.versions && bk.tools.versions.pg_dump ? 'v' + bk.tools.versions.pg_dump : null),
+        bk && row('ok', 'Backup storage', bk.auto && bk.auto.every_hours ? `Automatic backups every ${bk.auto.every_hours} h, keeping ${bk.auto.keep}.` : 'Automatic backups are off (AUTO_BACKUP_HOURS).', bk.backup_dir),
+        ov && row('ok', `${ov.databases.length} database${ov.databases.length === 1 ? '' : 's'} found`, ov.databases.slice(0, 6).map(d => d.name).join(', ') + (ov.databases.length > 6 ? '…' : '')),
+      );
+      body.replaceChild(list, body.lastChild);
+    } else if (step === 2) {
+      append(body, [h('h2', null, 'Review sign-in'), h('p', { class: 'lead' }, 'Sign-in is configured in .env, so changes need a container restart. This is what\'s set now.'), loadingView()]);
+      append(foot, [back, skip, h('span', { class: 'grow' }), btn('Finish setup', () => finish(false), { class: 'primary' })]);
+      if (!checks) await loadChecks();
+      const a = checks.auth || {};
+      const https = location.protocol === 'https:';
+      const list = h('div', { class: 'checklist' },
+        row(a.password_login ? 'ok' : 'warn', 'Password log-in', a.password_login ? 'Admin account from ADMIN_USERNAME / ADMIN_PASSWORD.' : 'Off (PASSWORD_LOGIN=false).', a.password_login ? a.admin_username : 'off'),
+        row(a.google ? 'ok' : 'warn', 'Google sign-in', a.google ? 'Allowed: ' + a.google_allowed.join(', ') : 'Optional. Set GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and GOOGLE_ALLOWED_EMAILS.', a.google ? 'on' : 'off'),
+        row(a.secret_key_set ? 'ok' : 'warn', 'SECRET_KEY', a.secret_key_set ? 'Sessions survive restarts.' : 'Not set: everyone is logged out on every restart.', a.secret_key_set ? 'set' : 'missing'),
+        row(https ? 'ok' : 'warn', 'HTTPS', https ? 'The panel is served over HTTPS.' : 'Put the panel behind HTTPS (nginx + certbot); it has full control of your database.', location.protocol.replace(':', '')),
+        row('ok', 'Session length and log-in limit', `Sessions last ${a.session_hours} h; ${a.login_rate_limit ? a.login_rate_limit.failures + ' failed log-ins per ' + a.login_rate_limit.window_minutes + ' min per IP' : ''}.`),
+        row(a.admin_api_keys ? 'warn' : 'ok', 'Admin API keys (API_KEYS)', a.admin_api_keys ? 'These have full control. Keep them secret.' : 'None set.', String(a.admin_api_keys || 0)));
+      body.replaceChild(list, body.lastChild);
+    }
+  }
+
+  async function finish(skipped) {
+    try {
+      await PATCH('/api/instance', { setup_completed: true });
+      await loadInstance();
+      if (skipped) toast('Setup skipped. You can run it again from Settings.');
+      else toast('Setup complete');
+      renderShell();
+      startPolling();
+      if (!location.hash || location.hash === '#/setup') history.replaceState(null, '', '#/overview');
+      route();
+    } catch (e) { toastErr(e); }
+  }
+
+  $app.appendChild(h('div', { class: 'setup' },
+    h('div', { class: 'setup-card' },
+      h('div', { class: 'setup-head' }, logoMark(20), h('div', null, h('h1', null, 'Set up Central Postgres'), h('p', null, 'A few checks before you start. Takes a minute.'))),
+      stepper, body, foot),
+    h('div', { class: 'login-under' }, h('span', null, `Central Postgres ${versionLabel()} · self-hosted`))));
+  draw();
+}
+
+// ============================================================ settings
+const SETTINGS_TABS = [['general', 'General', 'settings'], ['auth', 'Authentication', 'lock'], ['backups', 'Backups', 'archive'], ['about', 'About & updates', 'info'], ['danger', 'Danger zone', 'alert']];
+
+async function viewSettings(r, seq) {
+  const tab = SETTINGS_TABS.some(t => t[0] === r.tab) ? r.tab : 'general';
+  setMain({ title: 'Settings', body: null, loading: true });
+  const nav = h('nav', { class: 'settings-nav' }, SETTINGS_TABS.map(([k, label, ic]) =>
+    h('a', { href: link.settings(k), class: (k === tab ? 'active ' : '') + (k === 'danger' ? 'danger-link' : '') }, icon(ic, 16), label)));
+  const fr = (label, sub, ctl) => h('div', { class: 'fr' }, h('div', { class: 'lb' }, h('b', null, label), sub && h('small', null, sub)), h('div', { class: 'ctl' }, ctl));
+  const env = (...names) => h('span', { class: 'envline' }, names.join(' · '));
+  let content;
+
+  if (tab === 'general') {
+    await loadInstance();
+    if (seq !== renderSeq) return;
+    const s = state.instance.settings;
+    const name = h('input', { class: 'input', value: s.name, placeholder: 'Central Postgres', maxlength: 60 });
+    const url = h('input', { class: 'input mono', value: s.panel_url, placeholder: location.origin });
+    const theme = select([['auto', 'Follow the system'], ['light', 'Light'], ['dark', 'Dark']], s.default_theme);
+    const save = btn('Save changes', async () => {
+      try {
+        await PATCH('/api/instance', { name: name.value, panel_url: url.value, default_theme: theme.value });
+        await loadInstance(); renderSidebar(); toast('Settings saved');
+      } catch (e) { toastErr(e); }
+    }, { class: 'primary' });
+    content = [h('div', { class: 'section' },
+      h('div', { class: 'section-head' }, h('h3', null, 'General'), h('div', { class: 'desc' }, 'Stored in this instance\'s metadata database, so they move with full backups.')),
+      h('div', { class: 'form-rows' },
+        fr('Instance name', 'Sidebar, log-in page and browser tab.', name),
+        fr('Panel URL', 'The address people use to open this panel. Used in the setup checks and connection examples.', url),
+        fr('Default theme', 'Used until someone picks a theme with the top-bar button (that choice stays in their browser).', theme),
+        fr('First-run setup', 'Shows the setup checks again.', h('div', null, btn('Run setup again', async () => { await PATCH('/api/instance', { setup_completed: false }); await loadInstance(); renderSetup(); })))),
+      h('div', { class: 'section-foot' }, h('span', { class: 'grow' }), save))];
+  } else if (tab === 'auth') {
+    const a = await GET('/api/instance/auth');
+    if (seq !== renderSeq) return;
+    const onoff = (v) => h('span', { class: 'badge ' + (v ? 'ok' : '') }, v ? 'On' : 'Off');
+    content = [
+      h('div', { class: 'callout info', style: { marginBottom: '16px' } }, 'Sign-in is configured with environment variables in ', h('code', null, '.env'), '. Change them there and restart: ', h('code', null, 'docker compose up -d')),
+      h('div', { class: 'section' },
+        h('div', { class: 'section-head' }, h('h3', null, 'Authentication')),
+        h('div', { class: 'form-rows' },
+          fr('Password log-in', 'One admin account.', h('div', { class: 'row' }, onoff(a.password_login), a.admin_username && h('span', { class: 'mono' }, a.admin_username), env('PASSWORD_LOGIN', 'ADMIN_USERNAME', 'ADMIN_PASSWORD'))),
+          fr('Google sign-in', 'Only these addresses (or @domains) get in. Checked on every request.', h('div', { class: 'stack', style: { gap: '6px' } },
+            h('div', { class: 'row' }, onoff(a.google), env('GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GOOGLE_ALLOWED_EMAILS')),
+            a.google ? h('div', { class: 'badges' }, a.google_allowed.map(e => h('span', { class: 'badge mono' }, e))) : null,
+            h('span', { class: 'small muted' }, 'Redirect URI: ', h('code', null, a.google_redirect_url || location.origin + '/api/auth/google/callback')))),
+          fr('Session length', 'How long a log-in lasts.', h('div', { class: 'row' }, h('b', null, a.session_hours + ' hours'), env('SESSION_MAX_AGE (seconds)'))),
+          fr('Log-in rate limit', 'Failed attempts allowed per IP before it is blocked for a while.', h('div', { class: 'row' }, h('b', null, `${a.login_rate_limit.failures} per ${a.login_rate_limit.window_minutes} min`))),
+          fr('Session key', 'Signs session cookies.', h('div', { class: 'row' }, a.secret_key_set ? h('span', { class: 'badge ok' }, 'Set') : h('span', { class: 'badge warn' }, 'Missing: restarts log everyone out'), env('SECRET_KEY'))),
+          fr('Secure cookies', null, h('div', { class: 'row' }, h('span', { class: 'mono' }, a.cookie_secure), env('COOKIE_SECURE'))),
+          fr('Admin API keys', 'Full-control keys for your own scripts.', h('div', { class: 'row' }, h('b', null, String(a.admin_api_keys)), env('API_KEYS'))))),
+    ];
+  } else if (tab === 'backups') {
+    const b = await GET('/api/backup/status');
+    if (seq !== renderSeq) return;
+    const auto = b.auto || {};
+    content = [h('div', { class: 'section' },
+      h('div', { class: 'section-head' }, h('h3', null, 'Backups'), h('div', { class: 'actions' }, h('a', { class: 'btn sm', href: link.backups() }, icon('archive'), 'Open backups'))),
+      h('div', { class: 'form-rows' },
+        fr('Automatic backups', 'Full-server backups on a timer.', h('div', { class: 'row' },
+          auto.every_hours ? h('b', null, `Every ${auto.every_hours} h, keeping ${auto.keep}`) : h('span', { class: 'badge' }, 'Off'), env('AUTO_BACKUP_HOURS', 'AUTO_BACKUP_KEEP'))),
+        auto.next_run && fr('Next automatic backup', null, h('span', null, new Date(auto.next_run * 1000).toLocaleString())),
+        fr('Storage path', 'A Docker volume, so backups survive redeploys.', h('div', { class: 'stack', style: { gap: '6px' } }, h('code', null, b.backup_dir), env('BACKUP_DIR'),
+          h('span', { class: 'small muted' }, 'Copy one off the server: ', h('code', null, `docker cp central-postgres-application:${b.backup_dir}/<file> .`)))),
+        fr('Disk space', null, h('div', { style: { maxWidth: '420px' } }, h('div', { class: 'row small' }, h('span', null, fmtBytes(b.disk.total_bytes - b.disk.free_bytes) + ' used'), h('span', { class: 'grow' }), h('span', { class: 'muted' }, fmtBytes(b.disk.free_bytes) + ' free')),
+          h('div', { class: 'bar' }, h('i', { style: { width: Math.round(100 * (1 - b.disk.free_bytes / b.disk.total_bytes)) + '%' } })))),
+        fr('Backup tools', 'pg_dump, pg_restore and psql in the container.', h('div', { class: 'row' }, b.tools && b.tools.ok ? h('span', { class: 'badge ok' }, 'Ready') : h('span', { class: 'badge warn' }, 'Check'), h('span', { class: 'muted small' }, (b.tools && (b.tools.message || (b.tools.versions && 'pg_dump ' + b.tools.versions.pg_dump))) || ''), env('PG_MAJOR (build arg)'))),
+        fr('Largest upload', null, h('span', null, fmtBytes(b.upload_max_bytes), ' ', env('BACKUP_UPLOAD_MAX_GB')))))];
+  } else if (tab === 'about') {
+    const a = state.about = await GET('/api/instance/about');
+    if (seq !== renderSeq) return;
+    paintUpdatePill();
+    const l = a.latest || {};
+    const cmd = a.update_command;
+    const banner = l.status === 'update'
+      ? h('div', { class: 'update-banner' }, icon('upload', 20), h('div', { class: 'tx' }, h('b', null, `Update available: v${l.latest}`), h('small', null, `You're on v${a.version}.${l.published_at ? ' Released ' + new Date(l.published_at).toLocaleDateString() + '.' : ''}`)),
+        l.notes_url && h('a', { class: 'btn sm', href: l.notes_url, target: '_blank', rel: 'noopener' }, 'Release notes', icon('external', 13)))
+      : l.status === 'current' ? h('div', { class: 'update-banner ok' }, icon('check', 20), h('div', { class: 'tx' }, h('b', null, 'You\'re up to date'), h('small', null, `v${a.version} is the latest release.`)))
+        : h('div', { class: 'update-banner muted' }, icon('info', 20), h('div', { class: 'tx' }, h('b', null, l.status === 'disabled' ? 'Update checks are off' : l.status === 'none' ? 'No releases published yet' : 'Couldn\'t check for updates'), h('small', null, l.message || '')));
+    const check = btn('Check now', async () => {
+      try { a.latest = await POST('/api/instance/check-updates'); state.about = a; route(); } catch (e) { toastErr(e); }
+    }, { class: 'sm', icon: 'refresh' });
+    content = [banner, h('div', { class: 'section' },
+      h('div', { class: 'section-head' }, h('h3', null, 'About this instance'), h('div', { class: 'actions' }, a.update_check ? check : null)),
+      h('div', { class: 'form-rows' },
+        fr('Version', null, h('div', { class: 'row' }, h('span', { class: 'ver', style: { height: '22px', fontSize: '12px' } }, 'v' + a.version), a.release_notes_url && h('a', { href: a.release_notes_url, target: '_blank', rel: 'noopener', class: 'small' }, 'All releases'))),
+        fr('Docker image', 'Set with the IMAGE_TAG build arg.', h('span', { class: 'mono' }, a.image_tag)),
+        fr('Container uptime', null, h('span', null, since(a.started_at), h('span', { class: 'muted small' }, ' · started ' + new Date(a.started_at).toLocaleString()))),
+        fr('PostgreSQL server', null, h('span', { class: 'mono' }, a.server_version || '—')),
+        fr('PostgreSQL client (pg_dump)', null, h('span', { class: 'mono' }, a.pg_dump || 'not installed')),
+        fr('Python', null, h('span', { class: 'mono' }, a.python)),
+        fr('Update command', 'Run this on the server, in the folder with docker-compose.yml. Set UPDATE_COMMAND to change it.', h('div', { class: 'stack', style: { gap: '8px' } }, codeBlock(cmd))),
+        fr('Update checks', 'Looks at GitHub releases every 6 hours.', h('div', { class: 'row' }, h('span', { class: 'mono' }, a.update_repo), env('UPDATE_REPO', 'UPDATE_CHECK')))))];
+  } else {
+    content = [h('div', { class: 'section danger-zone' },
+      h('div', { class: 'section-head' }, h('h3', null, 'Danger zone')),
+      h('div', { class: 'danger-row' }, h('div', { class: 'tx' }, h('b', null, 'Clear the activity log'), h('small', null, 'Deletes every entry. Entries older than the retention period are removed automatically.')),
+        btn('Clear log', async () => {
+          if (!await confirmDanger({ title: 'Clear the activity log?', message: 'Every entry is deleted. This cannot be undone.', confirmLabel: 'Clear log', typeToConfirm: 'clear' })) return;
+          try { const r2 = await DEL('/api/activity'); toast(`Deleted ${fmtNum(r2.deleted)} entries`); } catch (e) { toastErr(e); }
+        }, { class: 'danger' })),
+      h('div', { class: 'danger-row' }, h('div', { class: 'tx' }, h('b', null, 'Revoke API keys'), h('small', null, 'Revoke app keys one by one on the API keys page; each revoke drops that key\'s Postgres role.')),
+        h('a', { class: 'btn', href: link.keys() }, 'Open API keys')),
+      h('div', { class: 'danger-row' }, h('div', { class: 'tx' }, h('b', null, 'Reset first-run setup'), h('small', null, 'Shows the setup checks at the next page load. Changes nothing else.')),
+        btn('Reset setup', async () => { await PATCH('/api/instance', { setup_completed: false }); await loadInstance(); toast('Setup will show at the next page load'); })))];
+  }
+  setMain({
+    title: 'Settings',
+    sub: 'This instance\'s name, sign-in, backups and version.',
+    body: h('div', { class: 'settings-layout' }, nav, h('div', null, content)),
+  });
+}
+
+// ============================================================ activity log
+const ACT_CATS = [['', 'All actions'], ['database', 'Databases'], ['schema', 'Schema / DDL'], ['data', 'Data'], ['sql', 'SQL console'], ['role', 'Roles & grants'], ['key', 'API keys'], ['backup', 'Backups'], ['auth', 'Sign-ins'], ['connection', 'Connections'], ['redis', 'Redis'], ['settings', 'Settings'], ['other', 'Other']];
+async function viewActivity(r, seq) {
+  setMain({ title: 'Activity log', body: null, loading: true });
+  const f = state.actFilter || (state.actFilter = { category: '', actor: '', q: '' });
+  const [facets, rows] = await Promise.all([GET('/api/activity/facets'), GET('/api/activity' + qs({ limit: 100, category: f.category, actor: f.actor, q: f.q }))]);
+  if (seq !== renderSeq) return;
+  state.activityFacets = facets;
+  const tbody = h('tbody');
+  let last = rows.length ? rows[rows.length - 1].id : null;
+  const more = btn('Load older', async () => {
+    try {
+      const older = await GET('/api/activity' + qs({ limit: 100, before: last, category: f.category, actor: f.actor, q: f.q }));
+      older.forEach(a => tbody.appendChild(actRow(a)));
+      if (older.length) last = older[older.length - 1].id;
+      if (older.length < 100) more.remove();
+    } catch (e) { toastErr(e); }
+  }, { class: 'sm' });
+  const catSel = select(ACT_CATS, f.category, { onchange: (e) => { f.category = e.target.value; route(); } });
+  const actorSel = select([['', 'Everyone'], ...facets.actors.map(a => [a, a])], f.actor, { onchange: (e) => { f.actor = e.target.value; route(); } });
+  const q = h('input', { class: 'input', placeholder: 'Search target, action, detail…', value: f.q });
+  let t = null;
+  q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { f.q = q.value.trim(); route(); }, 350); });
+  rows.forEach(a => tbody.appendChild(actRow(a)));
+  setMain({
+    title: 'Activity log',
+    sub: 'Changes made from this panel and with admin API keys: schema changes, grants, backups, keys and sign-ins.',
+    actions: [btn('Refresh', () => route(), { icon: 'refresh' }), btn('Export CSV', () => download('/api/activity/export' + qs({ category: f.category, actor: f.actor, q: f.q })), { icon: 'download' })],
+    body: h('div', { class: 'section' },
+      h('div', { class: 'filter-bar' }, field('Member', actorSel), field('Action', catSel), h('div', { class: 'searchbox', style: { alignSelf: 'flex-end' } }, icon('search', 14), q),
+        h('span', { class: 'grow' }), h('span', { class: 'faint small', style: { alignSelf: 'center' } }, `${fmtNum(facets.total)} entries · kept ${facets.retention_days} days`)),
+      rows.length ? h('div', { class: 'scroll-x' }, h('table', { class: 'list' },
+        h('thead', null, h('tr', null, h('th', null, 'Member'), h('th', null, 'Action'), h('th', null, 'Target / detail'), h('th', null, 'Database'), h('th', null, 'When'))),
+        tbody)) : h('div', { class: 'empty' }, f.category || f.actor || f.q ? 'Nothing matches these filters.' : 'Nothing logged yet. Changes you make in the panel show up here.'),
+      rows.length >= 100 ? h('div', { class: 'section-foot' }, more) : null),
+  });
+  setTimeout(() => { if (f.q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 0);
+}
+function actRow(a) {
+  const when = new Date(a.at);
+  return h('tr', null,
+    h('td', null, h('div', { class: 'who-cell' }, h('span', { class: 'avatar' }, a.actor === 'system' || a.actor === 'job' ? icon('server', 12) : initials(a.actor)), h('span', null, a.actor))),
+    h('td', null, h('span', { class: 'cat' }, icon(a.ok ? (CAT_ICON[a.category] || 'activity') : 'alert', 14), a.action), !a.ok && h('span', { class: 'badge danger', style: { marginLeft: '6px' } }, a.status ? String(a.status) : 'failed')),
+    h('td', { style: { maxWidth: '520px' } }, a.target && h('div', { class: 'act-target' }, a.target), a.detail && h('div', { class: 'act-detail' }, a.detail), !a.target && !a.detail && h('span', { class: 'faint' }, '—')),
+    h('td', { class: 'mono muted' }, a.database || '—'),
+    h('td', { class: 'when', title: (a.ip ? 'IP ' + a.ip + ' · ' : '') + when.toLocaleString() }, when.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' ' + when.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+      h('div', { class: 'faint small' }, since(a.at) + ' ago')));
 }
 
 // ============================================================ boot
+function applyDefaultTheme(t) {
+  // The server's default applies until someone picks a theme in this browser.
+  let mine = null;
+  try { mine = localStorage.getItem('cp:theme'); } catch { /* storage blocked */ }
+  if (mine == null && (t === 'light' || t === 'dark')) document.documentElement.setAttribute('data-theme', t);
+}
+async function loadInstance() {
+  try {
+    state.instance = await GET('/api/instance');
+    applyDefaultTheme(state.instance.settings.default_theme);
+  } catch (e) {
+    state.instance = state.instance || { name: 'Central Postgres', version: '', settings: {}, first_run: false };
+  }
+  return state.instance;
+}
+
 async function boot() {
   try {
     const me = await api('GET', '/api/auth/me');
@@ -3498,16 +4263,24 @@ async function boot() {
     renderLogin(e.status === 401 ? undefined : e.message);
     return;
   }
+  await loadInstance();
+  if (state.instance.first_run && state.me.method !== 'api-key') {
+    try { await loadDatabases(); await loadSchemaAndTables(); } catch { /* shown in the setup checks */ }
+    renderSetup();
+    return;
+  }
   renderShell();
+  startPolling();
   GET('/api/redis/projects?stats=false').then((ps) => { state.redisProjects = ps; }).catch(() => {});
-  GET('/api/connection-info').then((c) => { if (c.server_version) { state.serverVersion = c.server_version; renderSidebar(); } }).catch(() => {});
+  GET('/api/connection-info').then((c) => { state.conn = c; if (c.server_version) state.serverVersion = c.server_version; renderSidebar(); }).catch(() => {});
+  GET('/api/instance/about').then((a) => { state.about = a; paintUpdatePill(); }).catch(() => {});
   try {
     await loadDatabases();
     await loadSchemaAndTables();
   } catch (e) {
     toastErr(e, 'Cannot reach the database');
   }
-  if (!location.hash) history.replaceState(null, '', '#/overview');
+  if (!location.hash || location.hash === '#/setup') history.replaceState(null, '', '#/overview');
   route();
 }
 boot();
