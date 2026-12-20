@@ -104,3 +104,68 @@ async def terminate(pid: int):
     async with pool.acquire() as conn:
         ok = await conn.fetchval("SELECT pg_terminate_backend($1)", pid)
     return {"terminated": bool(ok)}
+
+
+_CATALOG_MAX_COLUMNS = 40_000
+
+
+@router.get("/db/{db}/sql/catalog")
+async def sql_catalog(db: str, system: bool = True):
+    """Everything the SQL console's autocomplete needs for one database: schemas,
+    tables/views with their columns, functions, roles, and the other databases."""
+    pool = await pools.get(db)
+    async with pool.acquire() as conn:
+        default_schema = await conn.fetchval("SELECT coalesce((current_schemas(false))[1], 'public')")
+        search_path = await conn.fetchval("SHOW search_path")
+        rels = await conn.fetch(
+            """
+            SELECT n.nspname AS schema, c.relname AS name, c.relkind::text AS kind, c.oid
+            FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+            WHERE c.relkind IN ('r', 'p', 'v', 'm', 'f')
+              AND n.nspname NOT LIKE 'pg_toast%' AND n.nspname NOT LIKE 'pg_temp%'
+              AND ($1 OR n.nspname NOT IN ('pg_catalog', 'information_schema'))
+              AND (n.nspname <> 'pg_catalog' OR c.relname LIKE 'pg\\_%' AND c.relkind IN ('v', 'r'))
+              AND has_schema_privilege(n.oid, 'USAGE')
+            ORDER BY n.nspname IN ('pg_catalog', 'information_schema'), n.nspname, c.relname
+            """,
+            system,
+        )
+        cols = await conn.fetch(
+            """
+            SELECT a.attrelid AS oid, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type,
+                   COALESCE(a.attnum = ANY(i.indkey), false) AS pk
+            FROM pg_attribute a
+            LEFT JOIN pg_index i ON i.indrelid = a.attrelid AND i.indisprimary
+            WHERE a.attrelid = ANY($1::oid[]) AND a.attnum > 0 AND NOT a.attisdropped
+            ORDER BY a.attrelid, a.attnum
+            LIMIT $2
+            """,
+            [r["oid"] for r in rels], _CATALOG_MAX_COLUMNS,
+        )
+        funcs = await conn.fetch(
+            """
+            SELECT DISTINCT n.nspname AS schema, p.proname AS name
+            FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+            WHERE n.nspname NOT IN ('pg_catalog', 'information_schema') AND n.nspname NOT LIKE 'pg_toast%'
+            ORDER BY 1, 2 LIMIT 3000
+            """
+        )
+        roles = await conn.fetch("SELECT rolname FROM pg_roles WHERE rolname NOT LIKE 'pg\\_%' ORDER BY 1")
+        dbs = await conn.fetch("SELECT datname FROM pg_database WHERE NOT datistemplate ORDER BY 1")
+    by_oid: dict[int, list] = {}
+    for c in cols:
+        by_oid.setdefault(c["oid"], []).append({"name": c["name"], "type": c["type"], "pk": c["pk"]})
+    schemas: dict[str, list] = {}
+    for r in rels:
+        schemas.setdefault(r["schema"], []).append(
+            {"name": r["name"], "kind": r["kind"], "columns": by_oid.get(r["oid"], [])})
+    return {
+        "database": db,
+        "default_schema": default_schema,
+        "search_path": search_path,
+        "schemas": [{"name": k, "system": k in ("pg_catalog", "information_schema"), "tables": v} for k, v in schemas.items()],
+        "functions": [dict(f) for f in funcs],
+        "roles": [r["rolname"] for r in roles],
+        "databases": [r["datname"] for r in dbs],
+        "truncated": len(cols) >= _CATALOG_MAX_COLUMNS,
+    }

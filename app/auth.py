@@ -279,10 +279,19 @@ async def google_callback(request: Request, code: str = "", state: str = "", err
         return _fail("That Google account's email address is not verified.")
     if not settings.email_allowed(email):
         log.warning("Google sign-in refused for %s from %s", email, _client_ip(request))
+        _activity(email, "Google sign-in refused", request, ok=False, detail="Not in GOOGLE_ALLOWED_EMAILS")
         return _fail(f"{email} is not allowed to use this panel.")
 
     resp = RedirectResponse("/#/overview", status_code=303)
     resp.delete_cookie(STATE_COOKIE, path=CALLBACK_PATH)
     _set_session(resp, request, {"u": email, "m": "google", "n": claims.get("name") or email})
     log.warning("Google sign-in: %s", email)
+    _activity(email, "Signed in with Google", request)
     return resp
+
+
+def _activity(actor: str, action: str, request: Request, ok: bool = True, detail: str | None = None) -> None:
+    from . import instance
+
+    instance.record(actor=actor, method=request.method, category="auth", action=action, detail=detail,
+                    status=303, ok=ok, ip=_client_ip(request))

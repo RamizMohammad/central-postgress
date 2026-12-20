@@ -220,9 +220,22 @@ def start_job(kind: str, title: str, fn: Callable[[Job], Awaitable[None]]) -> Jo
             finally:
                 job.finished = time.time()
                 job.step = ""
+                _record_job(job)
 
     asyncio.create_task(runner())
     return job
+
+
+def _record_job(job: Job) -> None:
+    """Finished jobs go to the activity log (and so to the panel's notifications)."""
+    from . import instance
+
+    secs = int((job.finished or time.time()) - (job.started or job.created))
+    outcome = "failed" if job.status == "failed" else "finished"
+    detail = job.error or (f"{job.warnings} warning(s)" if job.warnings else None)
+    instance.record(actor="system" if job.kind.startswith("auto") else "job", method=None, category="backup",
+                    action=f"{job.title} {outcome}", target=job.result.get("file") if isinstance(job.result, dict) else None,
+                    detail=detail, ok=job.status != "failed", duration_ms=secs * 1000)
 
 
 # --------------------------------------------------------------------------- subprocess helper

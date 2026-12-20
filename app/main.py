@@ -22,8 +22,11 @@ from .config import settings
 from .db import pools
 from . import appkeys, backup
 from . import redis_control, redis_core
+from . import instance
+from .audit import ActivityLogMiddleware
 from .routers import backup as backup_routes
 from .routers import access, data_api, keys, redis_admin, redis_api, rows, server, sql, tables
+from .routers import instance as instance_routes
 
 log = logging.getLogger("central-postgres")
 STATIC = Path(__file__).resolve().parent.parent / "static"
@@ -90,7 +93,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="central-postgres",
-    version="1.0.0",
+    version=instance.__version__,
     lifespan=lifespan,
     docs_url="/api/docs",
     openapi_url="/api/openapi.json",
@@ -179,6 +182,7 @@ class SelectiveGZip:
 
 
 app.add_middleware(SelectiveGZip)
+app.add_middleware(ActivityLogMiddleware)
 
 
 @app.middleware("http")
@@ -216,6 +220,8 @@ app.include_router(backup_routes.router)
 app.include_router(access.router)
 app.include_router(redis_admin.router)
 app.include_router(redis_api.router)
+app.include_router(instance_routes.public)
+app.include_router(instance_routes.router)
 
 
 @app.get("/healthz", include_in_schema=False)
